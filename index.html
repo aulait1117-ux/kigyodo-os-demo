@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業道 MISSION CONTROL</title>
+<style>
+  :root{
+    color-scheme:dark;
+    /* ===== カフェ・エディトリアル ダーク（2026-07-07 社長承認）===== */
+    --bg0:#16140f; --bg1:#1c1913; --bg2:#211d15;
+    --glass:#201c15; --glass2:#26221a;
+    --border:rgba(240,234,220,.15); --border-strong:rgba(240,234,220,.30);
+    --text:#f0eadc; --muted:#9c937f; --dim:#726b59;
+    --green:#8fb96e; --gold:#d6ab57; --yellow:#dcb257; --red:#e0705a;
+    --cyan:#7ea9c4; --purple:#ac91cc; --orange:#dc9457; --gray:#8a8171;
+    --accent:#8fb0a0; --accent-dim:rgba(143,176,160,.16);
+    --serif:"Cormorant","Times New Roman",Georgia,serif;
+    --serif-jp:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%;}
+  body{
+    background:
+      radial-gradient(1100px 620px at 82% -6%, rgba(143,176,160,.06), transparent 62%),
+      radial-gradient(900px 520px at 8% 2%, rgba(214,171,87,.05), transparent 60%),
+      var(--bg0);
+    color:var(--text); font-family:var(--sans); font-size:14.5px; line-height:1.7;
+    -webkit-font-smoothing:antialiased; min-height:100vh; position:relative;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  .glass{ background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 6px 18px rgba(0,0,0,.24); position:relative; z-index:1; }
+
+  /* ===== ヘッダー（司令室・誌面） ===== */
+  header{ margin:0 12px; padding:26px 16px 16px; border-bottom:1px solid var(--border); position:relative; z-index:1; }
+  .header-top{ display:flex; align-items:flex-start; gap:22px; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:16px; }
+  .seal{
+    width:58px;height:58px;flex-shrink:0;border-radius:50%;border:2px solid var(--ink,var(--text));
+    display:flex;align-items:center;justify-content:center;position:relative;
+    font-family:var(--serif-jp);font-size:27px;color:var(--text);background:var(--glass);
+  }
+  .seal::before{ content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--border-strong); }
+  .lamp{ width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px 1px var(--green);animation:lampPulse 2.6s ease-in-out infinite; }
+  .lamp.warn{ background:var(--red);box-shadow:0 0 10px 2px var(--red); }
+  @keyframes lampPulse{0%,100%{opacity:1}50%{opacity:.4}}
+  header h1{ font-family:var(--serif-jp);font-weight:600;font-size:53px;line-height:1;margin:0;letter-spacing:.15em;color:var(--text); }
+  header h1 small{ display:block;margin-top:12px;font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.05em;font-size:16px;color:var(--accent);font-weight:500; }
+  .mh-art{ margin-left:auto;flex-shrink:0;width:380px;opacity:.92;align-self:center; }
+  .mh-art svg{ width:100%;height:auto;display:block; }
+  @media (max-width:1040px){ .mh-art{display:none;} }
+
+  .stat-chip{ display:flex;flex-direction:column;gap:5px;padding:2px 22px;border-left:1px solid var(--border);cursor:pointer; }
+  .stat-chip:hover,.stat-chip:focus-visible,.meter:hover,.meter:focus-visible{ background:rgba(240,234,220,.04);outline:none; }
+  .stat-chip .n{ font-family:var(--serif),var(--serif-jp);font-size:40px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;color:var(--text); }
+  .stat-chip .l{ font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap; }
+  .stat-chip.s-alert .n{color:var(--red)} .stat-chip.s-pres .n{color:var(--gold)} .stat-chip.s-live .n{color:var(--accent)} .stat-chip.s-rev .n{color:var(--cyan)}
+  .header-metrics{ display:flex;align-items:stretch;flex-wrap:wrap;gap:0;margin-top:14px;padding-top:12px;border-top:1px solid var(--border); }
+  .header-metrics .stat-chip:first-child{border-left:none;padding-left:0;}
+
+  #liveDot{ margin-left:auto;display:flex;align-items:center;gap:6px;font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--ink-soft,var(--muted));font-weight:700; }
+  #liveDot .lamp{width:6px;height:6px;}
+  #freshness{ font-size:11px;color:var(--muted); }
+  #freshness.stale{ color:var(--red);font-weight:bold; }
+
+  .ring-wrap{ display:flex;align-items:center;gap:10px; }
+  .ring-wrap svg{display:block;}
+  .ring-label{ font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;font-size:9px;color:var(--muted);font-weight:700; }
+  .ring-label b{ display:block;font-family:var(--serif);font-size:25px;font-weight:500;letter-spacing:0;color:var(--text); }
+
+  #heatStrip{ display:flex;flex-wrap:wrap;gap:6px;margin:12px 12px 0;padding:11px 16px; }
+  .heat-dot{ width:13px;height:13px;border-radius:3px;flex-shrink:0;cursor:pointer;transition:transform .15s ease; }
+  .heat-dot:hover{ transform:scale(1.28);box-shadow:0 0 0 2px rgba(240,234,220,.3) !important; }
+  .heat-dot[data-tip]{cursor:default;}
+
+  main{ display:grid;grid-template-columns:300px 1fr 320px;gap:28px;padding:28px 18px 48px;max-width:1720px;margin:0 auto;position:relative;z-index:1; }
+  @media (max-width:1150px){ main{grid-template-columns:1fr;} }
+
+  .panel{ background:transparent;border:none;box-shadow:none;padding:2px 2px 24px;margin-bottom:18px; }
+  .panel h2{ font-family:var(--serif-jp);font-weight:600;font-size:19px;margin:0 0 16px;color:var(--text);letter-spacing:.09em;display:flex;align-items:center;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--border); }
+  .panel h2 .count{ margin-left:auto;font-family:var(--sans);font-size:11px;font-weight:700;color:var(--muted); }
+
+  .cockpit-hero{ border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;background:var(--glass2);border:1px solid var(--border);border-top:3px solid var(--gold); }
+  .cockpit-hero .tag{ font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--gold);font-weight:800;margin-bottom:8px; }
+  .cockpit-hero .title{ font-family:var(--serif-jp);font-size:18px;line-height:1.75;color:var(--text);font-weight:500; }
+  .cockpit-hero.empty{ opacity:.55;border-color:var(--border);border-top-color:var(--border);background:rgba(240,234,220,.02); }
+  .cockpit-hero.empty .title{ font-size:14px;color:var(--muted); }
+
+  #briefingBox{ display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--cyan); }
+  #briefingBox .brief-icon{ font-size:22px;flex-shrink:0; }
+  #briefingBox .brief-text{ font-size:13.5px;line-height:1.85; }
+  #briefingBox .brief-meta{ font-size:10px;color:var(--muted);margin-top:8px; }
+
+  .mvp-banner{ display:flex;align-items:center;gap:11px;padding:11px 15px;margin-bottom:12px;border-radius:var(--radius);background:var(--glass2);border:1px solid var(--border);border-left:3px solid var(--purple);font-size:12.5px; }
+  .mvp-badge-on-card{ position:absolute;top:-9px;right:-7px;font-size:17px;filter:drop-shadow(0 0 5px rgba(214,171,87,.7)); }
+
+  details.task-fold{ border:1px solid var(--border);border-left:3px solid var(--gray);background:var(--glass);border-radius:0 var(--radius) var(--radius) 0;margin-bottom:7px; }
+  details.task-fold[data-sev="S"]{border-left-color:var(--red)} details.task-fold[data-sev="A"]{border-left-color:var(--orange)} details.task-fold[data-sev="B"]{border-left-color:var(--yellow)}
+  details.task-fold summary{ padding:9px 12px;font-size:12.5px;cursor:pointer;list-style:none;display:flex;gap:9px;align-items:center; }
+  details.task-fold summary::-webkit-details-marker{display:none;}
+  details.task-fold summary .sev-badge{ font-family:var(--sans);font-size:9px;font-weight:700;padding:1px 7px;border-radius:3px;height:fit-content;letter-spacing:.05em; }
+  details.task-fold[data-sev="S"] .sev-badge{background:rgba(224,112,90,.2);color:var(--red)}
+  details.task-fold[data-sev="A"] .sev-badge{background:rgba(220,148,87,.2);color:var(--orange)}
+  details.task-fold[data-sev="B"] .sev-badge{background:rgba(220,178,87,.2);color:var(--yellow)}
+  details.task-fold .body{ padding:0 12px 11px 12px;font-size:11.5px;color:var(--muted);line-height:1.7; }
+
+  .radar-row{ display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;font-size:12px; }
+  .radar-row .num{ font-family:var(--serif);font-weight:600;color:var(--gold);background:rgba(214,171,87,.16);border-radius:999px;padding:1px 10px;font-size:12px; }
+
+  .danger-item{ border:1px solid var(--border);border-left:3px solid var(--red);background:var(--glass);border-radius:0 var(--radius) var(--radius) 0;padding:9px 12px;margin-bottom:7px;font-size:12.5px;line-height:1.6;color:var(--ink-soft,var(--text)); }
+  .revenue-item{ border:1px solid var(--border);border-left:3px solid var(--green);background:var(--glass);border-radius:0 var(--radius) var(--radius) 0;padding:9px 12px;margin-bottom:7px;font-size:12.5px;line-height:1.6; }
+
+  .rev-stat-row{ display:flex;gap:11px;margin-bottom:11px;flex-wrap:wrap; }
+  .rev-stat{ flex:1 1 110px;background:var(--glass2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 13px; }
+  .rev-stat .n{ font-family:var(--serif);font-size:26px;font-weight:600;color:var(--green);display:block; }
+  .rev-stat .l{ font-size:10.5px;color:var(--muted); }
+  .rev-meta{ font-size:10.5px;color:var(--dim);margin-bottom:9px; }
+  .rev-detail-btn{ background:rgba(126,169,196,.14);border:1px solid var(--border-strong);color:var(--cyan);border-radius:var(--radius);padding:7px 15px;font-size:12px;cursor:pointer;margin-bottom:12px;font-family:inherit; }
+  .rev-detail-btn:hover{ background:rgba(126,169,196,.22); }
+  .rev-forecast-row{ display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid var(--border); }
+  .rev-forecast-row:last-child{border-bottom:none;}
+
+  #deptMapWrap{position:relative;}
+  #deptMap{ display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px;position:relative;z-index:1; }
+  .dept-card{ padding:16px 16px 15px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease; }
+  .dept-card:hover{ transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.4);border-color:var(--border-strong); }
+  .dept-card:focus-visible{ outline:2px solid var(--accent);outline-offset:2px; }
+  .dept-card .top-row{ display:flex;align-items:center;gap:9px;margin-bottom:7px; }
+  .status-light{ width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#17140e;line-height:1; }
+  .light-稼働中{background:var(--green)} .light-完了{background:var(--cyan)} .light-確認待ち{background:var(--yellow)}
+  .light-社長確認待ち{background:var(--gold);box-shadow:0 0 0 3px rgba(214,171,87,.22)}
+  .light-差し戻し,.light-停止中,.light-エラー{background:var(--red);animation:lampPulse 1.1s infinite}
+  .light-待機中{background:var(--gray)}
+  .dept-card h3{ font-family:var(--serif-jp);font-weight:600;font-size:15px;margin:0;flex:1;letter-spacing:.03em;color:var(--text); }
+  .ai-badge{ width:26px;height:26px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0; }
+  .dept-card .task{ font-size:12px;color:var(--ink-soft,var(--muted));margin:7px 0 9px;min-height:30px;line-height:1.55;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical; }
+  .metric-row{ display:flex;gap:7px;flex-wrap:wrap; }
+  .metric-pill{ font-family:var(--sans);font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--border-strong);color:var(--muted); }
+  .metric-pill.hot{ border-color:var(--gold);color:var(--gold);background:rgba(214,171,87,.12);font-weight:700; }
+  .metric-pill.warn{ border-color:var(--red);color:var(--red);background:rgba(224,112,90,.12);font-weight:700; }
+  .dept-card .foot{ display:flex;justify-content:space-between;margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-family:var(--sans);text-transform:uppercase;letter-spacing:.08em;font-size:9px;color:var(--dim); }
+  .dept-card.flash{ animation:cardFlash 1.6s ease-out 2; }
+  @keyframes cardFlash{0%{box-shadow:0 0 0 2px var(--accent),0 0 26px rgba(143,176,160,.5)}100%{box-shadow:0 6px 18px rgba(0,0,0,.24)}}
+
+  .modal-overlay{ position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(12,9,6,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:20px; }
+  .modal-box{ max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:22px 24px;position:relative;background:var(--bg2); }
+  .modal-box .modal-close{ position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:var(--radius);background:rgba(240,234,220,.05);border:1px solid var(--border);color:var(--muted);font-size:15px;cursor:pointer;line-height:1; }
+  .modal-box .modal-close:hover{ background:rgba(240,234,220,.1);color:var(--text); }
+  .modal-box h3{ font-family:var(--serif-jp);font-weight:600;margin:0 30px 5px 0;font-size:18px;display:flex;align-items:center;gap:9px;letter-spacing:.04em; }
+  .modal-box .modal-sub{ font-size:11.5px;color:var(--muted);margin-bottom:18px;line-height:1.6; }
+  .modal-box .modal-section{ margin-bottom:16px; }
+  .modal-box .modal-section .label{ font-family:var(--serif);text-transform:uppercase;font-size:11px;color:var(--accent);letter-spacing:.14em;margin-bottom:6px; }
+  .modal-box .modal-task-full{ font-size:13px;line-height:1.75;white-space:pre-wrap; }
+  .modal-box .modal-metrics{ display:flex;gap:6px;flex-wrap:wrap; }
+  .modal-box .metric-row-item{ font-size:12.5px;line-height:1.65;padding:7px 10px;background:var(--glass);border-radius:var(--radius);margin-bottom:6px; }
+  button.metric-row-item.metric-row-link{ display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:1px solid transparent;font:inherit;color:var(--text);text-align:left;cursor:pointer; }
+  button.metric-row-item.metric-row-link:hover,button.metric-row-item.metric-row-link:focus-visible{ background:rgba(126,169,196,.1);border-color:var(--border-strong);outline:none; }
+  .metric-row-arrow{ font-size:10.5px;color:var(--cyan);white-space:nowrap;flex-shrink:0; }
+  .modal-box .modal-file{ font-size:11px;color:var(--cyan);font-family:Consolas,monospace;background:rgba(240,234,220,.04);border-radius:var(--radius);padding:7px 10px;word-break:break-all; }
+  .modal-box .modal-item-list{ margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;max-height:220px;overflow-y:auto; }
+  .modal-box .modal-item-list li{ margin-bottom:6px;word-break:break-word; }
+  .modal-box .modal-item-note{ font-size:10.5px;color:var(--muted);margin-top:4px; }
+  .modal-box .modal-link{ color:var(--cyan);text-decoration:none;font-size:12px; }
+  .modal-box .modal-link:hover{ text-decoration:underline; }
+  .modal-box button.modal-file{ display:block;width:100%;border:1px solid transparent;font:inherit;text-align:left;cursor:pointer; }
+  .modal-box button.modal-file:hover,.modal-box button.modal-file:focus-visible{ background:rgba(240,234,220,.09);border-color:var(--cyan);outline:none; }
+  .modal-box .finance-doc-preview-label{ font-size:11px;color:var(--muted);margin-bottom:5px; }
+  .modal-box .finance-doc-pre{ font-size:11.5px;line-height:1.6;font-family:Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:rgba(240,234,220,.04);border-radius:var(--radius);padding:11px 13px;max-height:300px;overflow-y:auto;margin:0;color:var(--text); }
+  .modal-box .finance-doc-error{ color:var(--red); }
+
+  .tl-item{ display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.55;color:var(--ink-soft,var(--text));animation:slideIn .3s ease; }
+  @keyframes slideIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+  .tl-icon{ width:18px;text-align:center;flex-shrink:0; }
+  .tl-item.sev-S{ color:var(--red); }
+  .tl-item.sev-A{ color:var(--text); }
+  .tl-item.sev-B,.tl-item.sev-C{ color:var(--dim);font-size:11px; }
+  .tl-time{ font-family:var(--sans);color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0;font-size:11.5px;font-weight:600; }
+  .tl-group-badge{ background:rgba(240,234,220,.08);border-radius:999px;padding:0 6px;font-size:9px;color:var(--muted);margin-left:4px; }
+
+  #opsBar{ display:contents; }
+  .meter{ display:flex;flex-direction:column;gap:5px;padding:2px 22px;border-left:1px solid var(--border);cursor:pointer; }
+  .meter .ring-num{ font-family:var(--serif),var(--serif-jp);font-size:40px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums; }
+  .meter .ring-cap{ font-family:var(--sans);font-size:10px;color:var(--muted);white-space:nowrap;text-transform:uppercase;letter-spacing:.12em;font-weight:700; }
+
+  .legend{ display:flex;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft,var(--muted));padding:12px;font-weight:600;align-items:center;position:relative;z-index:1; }
+  .legend span{ display:inline-flex;align-items:center;gap:5px; }
+  .dot{ width:9px;height:9px;border-radius:50%;display:inline-block; }
+  .legend a{ margin-left:auto;color:var(--accent);text-decoration:none;font-weight:700; }
+  .error-box{ background:rgba(224,112,90,.1);border:1px solid var(--red);border-radius:var(--radius);padding:17px;margin:16px;font-size:13px;line-height:1.8;position:relative;z-index:1; }
+  footer{ padding:22px;text-align:center;font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;font-size:9.5px;color:var(--dim);position:relative;z-index:1;border-top:1px solid var(--border);margin:0 12px; }
+
+  .page-help{ font-size:11.5px;color:var(--muted);line-height:1.6; }
+  .url-copy-btn{ display:inline-flex;align-items:center;gap:5px;margin-left:auto;background:rgba(240,234,220,.05);border:1px solid var(--border);color:var(--muted);border-radius:var(--radius);padding:7px 12px;font-size:11.5px;cursor:pointer;font-family:inherit;transition:background .15s ease,color .15s ease; }
+  .url-copy-btn:hover{ background:rgba(240,234,220,.09);color:var(--text); }
+  .url-copy-btn.copied{ background:rgba(143,185,110,.2);border-color:var(--green);color:var(--green); }
+
+  @media (max-width:640px){
+    header{ margin:0 6px;padding:16px 12px; }
+    .brand{gap:12px;} .seal{width:48px;height:48px;font-size:22px;}
+    header h1{ font-size:30px;letter-spacing:.1em; }
+    header h1 small{ font-size:10px;letter-spacing:.22em; }
+    #sparkline{display:none;}
+    .ring-wrap svg{width:38px;height:38px;}
+    .stat-chip{padding:2px 12px;} .stat-chip .n{font-size:30px;} .stat-chip .l{font-size:8.5px;}
+    #liveDot{margin-left:0;} #freshness{font-size:9px;width:100%;}
+    #heatStrip{margin:8px 6px 0;padding:8px 10px;} .heat-dot{width:11px;height:11px;}
+    main{margin:0 6px;padding:8px 0;gap:10px;} .panel{padding:13px;}
+  }
+
+  /* ===== 起動ゲート演出（カフェ調・約2.4秒で溶けて消える） ===== */
+  #os-gate{ position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+    background:radial-gradient(1200px 820px at 50% 42%, #201b13, #14120d 72%);
+    transition:opacity .75s cubic-bezier(.22,.61,.36,1), visibility .75s; }
+  #os-gate.hide{ opacity:0; visibility:hidden; pointer-events:none; transform:scale(1.02); }
+  #os-gate .g-seal{ width:90px;height:90px;border-radius:50%;border:2px solid var(--text);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif-jp);font-weight:600;font-size:44px;color:var(--text);position:relative;opacity:0;transform:scale(.85);
+    animation:gSealIn 1.4s cubic-bezier(.22,.61,.36,1) .25s forwards, gSealGlow 3.6s ease-in-out 1.3s infinite; }
+  #os-gate .g-seal::before{ content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid var(--border-strong); }
+  #os-gate .g-seal::after{ content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(143,176,160,.4);
+    opacity:0;animation:gRing 1.7s ease .3s forwards; }
+  /* 題字・下線・サブは初期非表示。クリック（.charging）で筆のように描き出す */
+  #os-gate .g-title{ position:relative; font-family:var(--serif-jp);font-weight:600;font-size:min(15vw,78px);letter-spacing:.22em;color:var(--text);
+    line-height:1;white-space:nowrap;clip-path:inset(0 100% 0 0);transition:filter .9s ease; }
+  #os-gate .g-line{ width:0;height:1px;max-width:280px;background:linear-gradient(90deg,transparent,var(--accent),transparent); }
+  #os-gate .g-sub{ font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.12em;color:var(--accent);opacity:0; }
+  #os-gate{ cursor:pointer; }
+  #os-gate .g-hint{ font-family:var(--serif-jp);font-size:11.5px;letter-spacing:.3em;color:var(--muted);opacity:0;margin-top:8px;
+    animation:gHintPulse 2.8s ease-in-out 1.8s infinite; }
+  @keyframes gHintPulse{ 0%,100%{opacity:.32;transform:translateY(0)} 50%{opacity:.7;transform:translateY(-1px)} }
+  /* ===== 入室演出：クリック後「チャージ→光が弾けて開く」（約2.5秒・音と同期）===== */
+  #os-gate .g-charge{ position:absolute; left:50%; top:50%; width:230px; height:230px; margin:-115px 0 0 -115px;
+    border-radius:50%; pointer-events:none; opacity:0; transform:scale(.6);
+    background:radial-gradient(circle, rgba(143,176,160,.5), rgba(143,176,160,0) 68%); }
+  #os-gate .g-burst{ position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px;
+    border-radius:50%; pointer-events:none; opacity:0; transform:scale(0);
+    border:2px solid rgba(143,176,160,.8); box-shadow:0 0 48px 13px rgba(143,176,160,.42); }
+  #os-gate.charging{ cursor:default; }
+  #os-gate.charging .g-charge{ animation:gChargeUp 1.2s ease-in forwards; }
+  #os-gate.charging .g-orbit{ animation-duration:1s !important; }     /* 回転が速まる＝力を溜める */
+  /* クリックで題字→下線→サブが筆のように描き出される（筆音と同期・ゆっくりめ） */
+  #os-gate.charging .g-title{ animation:gClip 1.6s cubic-bezier(.72,0,.24,1) forwards; filter:brightness(1.12); }
+  #os-gate.charging .g-line{ animation:gLine 1.1s ease 1.5s forwards; }
+  #os-gate.charging .g-sub{ animation:gUp 1.0s ease 1.7s forwards; }
+  #os-gate.charging .g-title::after{ content:""; position:absolute; inset:-4px -2px; pointer-events:none;
+    background:linear-gradient(90deg, transparent 0%, rgba(255,250,235,.6) 50%, transparent 100%);
+    background-size:42% 100%; background-repeat:no-repeat; mix-blend-mode:screen;
+    animation:gInk 1.6s ease-out forwards; }                           /* 墨の一筆が題字を左→右に走る */
+  @keyframes gInk{ 0%{background-position:-42% 0; opacity:.9} 100%{background-position:142% 0; opacity:0} }
+  #os-gate.charging .g-seal{ animation:gSealIn 1ms linear forwards, gChargeSeal 2.0s ease forwards !important; }
+  #os-gate.charging .g-hint{ opacity:0 !important; animation:none !important; }
+  @keyframes gChargeUp{ 0%{opacity:0; transform:scale(.6)} 100%{opacity:.95; transform:scale(1.28)} }
+  @keyframes gChargeSeal{ 0%{box-shadow:0 0 28px 3px rgba(143,176,160,.12)} 70%{transform:scale(.95)} 100%{box-shadow:0 0 78px 20px rgba(143,176,160,.6); transform:scale(1.07)} }
+  #os-gate.reveal .g-charge{ opacity:0 !important; transition:opacity .25s; }
+  #os-gate.reveal .g-burst{ animation:gBurst 1.5s cubic-bezier(.22,.61,.36,1) forwards; }
+  @keyframes gBurst{ 0%{opacity:.95; transform:scale(0)} 55%{opacity:.5} 100%{opacity:0; transform:scale(52)} }
+  #os-gate.reveal{ animation:gReveal 1.55s cubic-bezier(.22,.61,.36,1) forwards; }
+  @keyframes gReveal{ 0%{opacity:1; transform:scale(1); filter:blur(0)} 100%{opacity:0; transform:scale(1.1); filter:blur(7px); visibility:hidden} }
+  @keyframes gSealIn{ to{opacity:1;transform:scale(1)} }
+  @keyframes gRing{ 0%{opacity:0;transform:scale(.9)} 40%{opacity:.7} 100%{opacity:0;transform:scale(1.28)} }
+  @keyframes gClip{ to{clip-path:inset(0 0 0 0)} }
+  @keyframes gUp{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+  @keyframes gLine{ to{width:280px} }
+  #os-gate .g-emblem{ position:relative; display:flex; align-items:center; justify-content:center; }
+  #os-gate .g-orbit{ position:absolute; width:152px; height:152px; border-radius:50%;
+    background:conic-gradient(from 0deg, transparent, rgba(143,176,160,.55), transparent 32%);
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    opacity:0; animation:gOrbitIn 1.3s ease .4s forwards, gSpin 5.4s linear .4s infinite; }
+  @keyframes gOrbitIn{ to{opacity:.85} }
+  @keyframes gSpin{ to{ transform:rotate(360deg) } }
+  @keyframes gSealGlow{ 0%,100%{ box-shadow:0 0 26px 2px rgba(143,176,160,.06) } 50%{ box-shadow:0 0 48px 6px rgba(143,176,160,.24) } }
+  @media (prefers-reduced-motion:reduce){
+    #os-gate .g-seal,#os-gate .g-title,#os-gate .g-line,#os-gate .g-sub{ animation-duration:1ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; }
+    #os-gate .g-orbit{ display:none; }
+    /* 動き控えめ設定では演出せず、題字・下線・サブを最初から表示 */
+    #os-gate .g-title{ clip-path:inset(0 0 0 0) !important; }
+    #os-gate .g-line{ width:280px !important; }
+    #os-gate .g-sub{ opacity:1 !important; }
+  }
+  /* ===== ヘッダーの軽いモーション（はっきりめ／reduced-motionで停止）===== */
+  @media (prefers-reduced-motion:no-preference){
+    /* 湯気：しっかり立ちのぼる */
+    .mh-art .g-steam{ transform-box:fill-box; transform-origin:50% 100%; stroke-width:1.7; animation:mhSteam 2.8s ease-in-out infinite; }
+    .mh-art .g-steam:nth-of-type(4){ animation-delay:1.4s; }
+    @keyframes mhSteam{ 0%{opacity:0; transform:translateY(3px) scaleY(.65)} 22%{opacity:.95} 60%{opacity:.6} 100%{opacity:0; transform:translateY(-20px) scaleY(1.4)} }
+    /* ランプ：はっきり揺れる */
+    .mh-art .g-lamp{ transform-box:fill-box; transform-origin:50% 0; animation:mhSway 4s ease-in-out infinite; }
+    .mh-art .g-lamp:nth-of-type(2){ animation-delay:-1.3s; }
+    .mh-art .g-lamp:nth-of-type(3){ animation-delay:-2.6s; }
+    @keyframes mhSway{ 0%,100%{transform:rotate(-2.8deg)} 50%{transform:rotate(2.8deg)} }
+    /* 電球：金色に灯ってまたたく */
+    .mh-art .g-bulb{ fill:var(--gold); stroke:var(--gold); animation:mhBulb 2.4s ease-in-out infinite; }
+    .mh-art .g-lamp:nth-of-type(2) .g-bulb{ animation-delay:-0.8s; }
+    .mh-art .g-lamp:nth-of-type(3) .g-bulb{ animation-delay:-1.6s; }
+    @keyframes mhBulb{ 0%,100%{opacity:.35; filter:drop-shadow(0 0 0 rgba(214,171,87,0))} 50%{opacity:1; filter:drop-shadow(0 0 5px rgba(214,171,87,.95))} }
+    /* 電球から金色の光のリングが波紋のように広がる */
+    .mh-art .g-ring{ transform-box:fill-box; transform-origin:center; fill:none; stroke:var(--gold); stroke-width:1.2; vector-effect:non-scaling-stroke; opacity:0; animation:mhRing 5s ease-out infinite; }
+    .mh-art .g-lamp:nth-of-type(2) .g-ring{ animation-delay:-1.7s; }
+    .mh-art .g-lamp:nth-of-type(3) .g-ring{ animation-delay:-3.4s; }
+    @keyframes mhRing{ 0%{opacity:0; transform:scale(1)} 12%{opacity:.85} 55%{opacity:.32} 100%{opacity:0; transform:scale(12)} }
+    /* エンブレム：呼吸する光（強め） */
+    .brand .seal{ animation:sealBreath 3.6s ease-in-out infinite; }
+    @keyframes sealBreath{ 0%,100%{box-shadow:0 0 0 0 rgba(143,176,160,0)} 50%{box-shadow:0 0 28px 2px rgba(143,176,160,.34)} }
+    /* タイトル「企業道」：光のスイープ */
+    .h1-main{ background:linear-gradient(100deg, var(--text) 0%, var(--text) 40%, #fffdf3 50%, var(--text) 60%, var(--text) 100%); background-size:260% 100%; background-position:150% 0; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; animation:h1Shine 5s ease-in-out infinite; }
+    @keyframes h1Shine{ 0%,15%{background-position:150% 0} 60%,100%{background-position:-60% 0} }
+    /* 小見出し：そっと明滅 */
+    header h1 small{ animation:ebGlow 3.6s ease-in-out infinite; }
+    @keyframes ebGlow{ 0%,100%{opacity:.7} 50%{opacity:1} }
+  }
+  /* ===== 作者署名 Ara.（見出し下・ポートフォリオと同じ「.」＝セージで発光）===== */
+  header h1 .ara-sign{ display:block; margin-top:8px; font-family:var(--serif); font-weight:500; font-size:22px; line-height:1; letter-spacing:.03em; color:var(--muted); }
+  header h1 .ara-sign i{ font-style:italic; color:var(--accent); text-shadow:0 0 12px rgba(143,176,160,.55); }
+  @media (prefers-reduced-motion:no-preference){
+    header h1 .ara-sign i{ animation:araDot 3.6s ease-in-out infinite; }
+    @keyframes araDot{ 0%,100%{ text-shadow:0 0 6px rgba(143,176,160,.35) } 50%{ text-shadow:0 0 16px rgba(143,176,160,.85) } }
+  }
+</style>
+<link rel="stylesheet" href="os-theme.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<div id="os-gate" aria-hidden="true">
+  <span class="g-emblem"><span class="g-charge" aria-hidden="true"></span><span class="g-orbit" aria-hidden="true"></span><span class="g-seal">企</span><span class="g-burst" aria-hidden="true"></span></span>
+  <div class="g-title">企業道</div>
+  <div class="g-line"></div>
+  <div class="g-sub">Kigyodo &middot; Mission Control</div>
+  <div class="g-hint">クリックで入室</div>
+</div>
+<script>
+(function(){
+  var g=document.getElementById('os-gate'); if(!g) return;
+  // 入室演出は「1回限り」。同じタブで開いている間（リロード・画面移動して戻る）は再生しない。
+  // 閉じて開き直す（新しいタブ/ウィンドウ）とsessionStorageがリセットされ、また最初から鳴る。
+  try{ if(sessionStorage.getItem('osGateShown')){ g.style.display='none'; return; } sessionStorage.setItem('osGateShown','1'); }catch(e){}
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var done=false, autoT;
+  var CHARGE=2100, REVEAL=1550;   // 企業道を筆で描く→光が弾けて開く（音と同期・ゆっくりめ）
+  function dismiss(withSound){
+    if(done) return; done=true;
+    clearTimeout(autoT);
+    g.removeEventListener('pointerdown', onGesture);
+    document.removeEventListener('keydown', onKey);
+    if(reduce){ g.classList.add('hide'); setTimeout(function(){ g.style.display='none'; }, 360); return; }
+    if(withSound){ try{ playEnterSound(); }catch(e){} }   // 音（自動再生が許可されていれば鳴る／クリック時は確実）
+    g.classList.add('charging');                          // 力を溜める（riserと同期）
+    setTimeout(function(){ g.classList.add('reveal'); }, CHARGE);   // 光が弾けて開く（インパクトと同期）
+    setTimeout(function(){ g.style.display='none'; }, CHARGE+REVEAL+150);
+  }
+  function onGesture(){ dismiss(true); }
+  function onKey(e){ if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ dismiss(e.key!=='Escape'); } }
+  g.addEventListener('pointerdown', onGesture);
+  document.addEventListener('keydown', onKey);
+  // タップ/クリック（またはEnter）で入室＝その瞬間に確実に音つき演出が鳴る。
+  // ブラウザは無操作のページで音を鳴らせない（自動再生ブロック）ため、音を出すには一度の操作が必要。
+  // 無操作なら6秒後に静かに自動で開く（保険。この場合は音なし）。
+  autoT=setTimeout(function(){ dismiss(false); }, reduce?900:6000);
+
+  /* おしゃれな入室サウンド（Web Audio・外部ファイルなし・約3秒）
+     モダン／プレミアムアプリ起動音調：フィルターriser＋深いサブベースの一撃＋
+     ガラスのように澄んだシンセの開放和音（quartal）＋オクターブ上のシマー。上品・控えめ。 */
+  function playEnterSound(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    var ac=new AC();
+    function schedule(){
+    var now=ac.currentTime, tp=now+2.0;   // tp＝光が弾ける瞬間（題字を描き終えたあと・ゆっくりめ）
+
+    // --- リミッター（歪み防止）→ 出力 ---
+    var limiter=ac.createDynamicsCompressor();
+    limiter.threshold.value=-8; limiter.knee.value=24; limiter.ratio.value=12;
+    limiter.attack.value=0.003; limiter.release.value=0.25;
+    limiter.connect(ac.destination);
+    var master=ac.createGain(); master.gain.value=0.20; master.connect(limiter);  // 音量さらに控えめ
+
+    // --- 残響：合成インパルスのコンボルバー（広く深い空間）---
+    var irLen=Math.floor(ac.sampleRate*3.2), ir=ac.createBuffer(2,irLen,ac.sampleRate);
+    for(var ch=0;ch<2;ch++){ var d=ir.getChannelData(ch);
+      for(var i=0;i<irLen;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/irLen,2.2); } }
+    var conv=ac.createConvolver(); conv.buffer=ir;
+    var wet=ac.createGain(); wet.gain.value=0.40; conv.connect(wet).connect(master);
+    function send(node){ node.connect(master); node.connect(conv); } // ドライ＋ウェット
+
+    // 0) クリック確定の一瞬のきらめき（押した瞬間の即時フィードバック）
+    (function(){ var o=ac.createOscillator(); o.type='sine'; o.frequency.value=783.99;
+      var g0=ac.createGain(); g0.gain.setValueAtTime(0.0001,now); g0.gain.exponentialRampToValueAtTime(0.045,now+0.012);
+      g0.gain.exponentialRampToValueAtTime(0.0001,now+0.6); o.connect(g0); send(g0); o.start(now); o.stop(now+0.65); })();
+
+    // 0.5)「書いてるような」ごく小さいブラシ音（企業道の3文字を筆でなぞる感じ・チャージ中に）
+    function stroke(t,dur,f0,f1,vel){
+      var len=Math.floor(ac.sampleRate*dur), b=ac.createBuffer(1,len,ac.sampleRate), bd=b.getChannelData(0);
+      for(var k=0;k<len;k++){ bd[k]=(Math.random()*2-1)*(0.35+0.65*k/len); }   // 立ち上がりで擦れる筆致
+      var s=ac.createBufferSource(); s.buffer=b;
+      var bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=0.7;
+      bp.frequency.setValueAtTime(f0,t); bp.frequency.linearRampToValueAtTime(f1,t+dur);
+      var g=ac.createGain(); g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(vel,t+dur*0.35); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      s.connect(bp).connect(g); send(g); s.start(t); s.stop(t+dur+0.02);
+    }
+    stroke(now+0.20,0.30,1900,3200,0.020);   // 企
+    stroke(now+0.72,0.32,1700,3000,0.020);   // 業
+    stroke(now+1.24,0.38,1500,2800,0.022);   // 道
+
+    // 1) riser：低→高へ駆け上がり、光が弾ける瞬間へ吸い込まれる（チャージ約2秒と同期）
+    var rb=ac.createBuffer(1,Math.floor(ac.sampleRate*2.0),ac.sampleRate), rd=rb.getChannelData(0);
+    for(var j=0;j<rd.length;j++) rd[j]=(Math.random()*2-1);
+    var rs=ac.createBufferSource(); rs.buffer=rb;
+    var rbp=ac.createBiquadFilter(); rbp.type='bandpass'; rbp.Q.value=1.2;
+    rbp.frequency.setValueAtTime(140,now+0.6); rbp.frequency.exponentialRampToValueAtTime(3000,tp);
+    var rg=ac.createGain(); rg.gain.setValueAtTime(0.0001,now+0.6);
+    rg.gain.exponentialRampToValueAtTime(0.06,tp-0.03); rg.gain.exponentialRampToValueAtTime(0.0001,tp+0.14);
+    rs.connect(rbp).connect(rg); send(rg); rs.start(now); rs.stop(now+2.0);
+
+    // 2) サブベースの一撃（ピッチが落ちるモダンな「ドゥン」・柔らかめ）
+    var sub=ac.createOscillator(); sub.type='sine';
+    sub.frequency.setValueAtTime(72,tp); sub.frequency.exponentialRampToValueAtTime(26,tp+0.6);
+    var sg=ac.createGain(); sg.gain.setValueAtTime(0.0001,tp);
+    sg.gain.exponentialRampToValueAtTime(0.44,tp+0.015); sg.gain.exponentialRampToValueAtTime(0.0001,tp+1.1);
+    sub.connect(sg).connect(master); sub.start(tp); sub.stop(tp+1.2);
+
+    // 2.5) 重厚な低音ドローン（土台・ゆっくり膨らみ長く残る＝重み）暗く深く
+    var drone=ac.createGain(); drone.gain.setValueAtTime(0.0001,now);
+    drone.gain.exponentialRampToValueAtTime(0.28,tp+0.6); drone.gain.exponentialRampToValueAtTime(0.0001,tp+3.6);
+    var dlp=ac.createBiquadFilter(); dlp.type='lowpass'; dlp.frequency.value=280;
+    drone.connect(dlp); send(dlp);
+    [32.70,49.00,65.41,98.00].forEach(function(f,i){var o=ac.createOscillator();o.type=i>1?'triangle':'sine';
+      o.frequency.value=f;o.detune.value=(i-1)*4;o.connect(drone);o.start(now);o.stop(tp+3.7);});
+
+    // ガラス質のシンセ声部（正弦＋わずかにデチューンした倍音・明るいローパス開き）
+    function voice(freq,t,dur,vel){
+      var o=ac.createOscillator(); o.type='sine'; o.frequency.value=freq;
+      var o2=ac.createOscillator(); o2.type='sine'; o2.frequency.value=freq; o2.detune.value=8;   // 幅（デチューン）
+      var o3=ac.createOscillator(); o3.type='triangle'; o3.frequency.value=freq*2; o3.detune.value=-5;
+      var lp=ac.createBiquadFilter(); lp.type='lowpass';
+      lp.frequency.setValueAtTime(760,t); lp.frequency.exponentialRampToValueAtTime(2100,t+0.28);
+      lp.frequency.exponentialRampToValueAtTime(850,t+dur);            // さらに暗く低く重い
+      var g=ac.createGain(); g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(vel,t+0.24);                 // ゆったり荘厳な立ち上がり
+      g.gain.setValueAtTime(vel,t+dur*0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      var h=ac.createGain(); h.gain.value=0.22; o3.connect(h).connect(lp);
+      o.connect(lp); o2.connect(lp); lp.connect(g); send(g);
+      o.start(t); o2.start(t); o3.start(t); o.stop(t+dur+0.05); o2.stop(t+dur+0.05); o3.stop(t+dur+0.05);
+    }
+
+    // 3) 開放和音（quartal＝4度堆積）をもう一段低い voicing で荘厳・重厚に開く
+    [32.70,49.00,73.42,110.00,164.81].forEach(function(f,i){
+      voice(f, tp+i*0.05, 3.1-i*0.14, 0.13-i*0.009);
+    });
+    // 4) 中低域のシマー（控えめな余韻＝低さを損なわない程度）
+    [329.63,493.88,659.25].forEach(function(f,i){
+      voice(f, tp+0.45+i*0.16, 2.0, 0.03);
+    });
+
+    // 全体をそっとフェードアウト（重厚に長めの余韻）
+    master.gain.setValueAtTime(0.20,tp+3.2);
+    master.gain.exponentialRampToValueAtTime(0.0001,tp+4.2);
+    setTimeout(function(){try{ac.close();}catch(e){}},6000);
+    }
+    // 自動再生が許可されていれば即再生。ブロック時は鳴らさず映像だけ進める（後から崩れて鳴るのを防止）
+    if(ac.state==='running'){ schedule(); }
+    else if(ac.resume){ ac.resume().then(function(){ if(ac.state==='running') schedule(); }).catch(function(){}); }
+  }
+})();
+</script>
+
+<div id="os-nav"></div>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">企</span>
+      <h1><span class="h1-main">企業道</span><small>Kigyodo &middot; Mission Control</small><span class="ara-sign" aria-hidden="true" title="Ara. — by Arakawa">Ara<i>.</i></span></h1>
+      <span class="lamp" id="overallLamp" title="全体ステータス"></span>
+    </div>
+    <div class="page-help" title="ここでは企業道全体の現在状況（全部署の稼働状態・社長確認待ち・アラート）を一目で確認できます">ここでは企業道全体の現在状況を確認できます</div>
+    <button type="button" class="url-copy-btn" id="urlCopyBtn">🔗 この画面のURLをコピー</button>
+    <div class="ring-wrap">
+      <svg width="46" height="46" viewBox="0 0 46 46">
+        <circle cx="23" cy="23" r="19" fill="none" stroke="rgba(240,234,220,.14)" stroke-width="4"/>
+        <circle id="healthRing" cx="23" cy="23" r="19" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-dasharray="119" stroke-dashoffset="119" transform="rotate(-90 23 23)"/>
+      </svg>
+      <div class="ring-label"><b id="healthPct">--%</b>健全性</div>
+    </div>
+    <svg id="sparkline" width="70" height="30" viewBox="0 0 70 30" style="opacity:.85"></svg>
+    <div id="liveDot"><span class="lamp"></span>Live</div>
+    <span id="freshness">読み込み中...</span>
+    <div class="mh-art" aria-hidden="true">
+      <svg viewBox="0 0 340 150" fill="none" stroke="var(--text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="14" y1="10" x2="326" y2="10"/>
+        <g class="g-lamp"><line x1="80" y1="10" x2="80" y2="40"/><path d="M64 40 H96 L88 56 H72 Z" fill="rgba(143,176,160,.16)"/><line x1="80" y1="56" x2="80" y2="62"/><circle class="g-bulb" cx="80" cy="65" r="3"/><circle class="g-ring" cx="80" cy="65" r="3"/></g>
+        <g class="g-lamp"><line x1="160" y1="10" x2="160" y2="52"/><path d="M144 52 H176 L168 68 H152 Z" fill="rgba(143,176,160,.16)"/><line x1="160" y1="68" x2="160" y2="74"/><circle class="g-bulb" cx="160" cy="77" r="3"/><circle class="g-ring" cx="160" cy="77" r="3"/></g>
+        <g class="g-lamp"><line x1="240" y1="10" x2="240" y2="34"/><path d="M224 34 H256 L248 50 H232 Z" fill="rgba(143,176,160,.16)"/><line x1="240" y1="50" x2="240" y2="56"/><circle class="g-bulb" cx="240" cy="59" r="3"/><circle class="g-ring" cx="240" cy="59" r="3"/></g>
+        <line x1="14" y1="122" x2="326" y2="122"/><line x1="14" y1="122" x2="14" y2="140"/><line x1="326" y1="122" x2="326" y2="140"/>
+        <g transform="translate(148,94)"><ellipse cx="18" cy="4" rx="17" ry="4"/><path d="M3 5 Q4 22 18 22 Q32 22 33 5"/><path d="M33 8 Q43 8 42 14 Q41 19 32 18"/><ellipse cx="18" cy="26" rx="23" ry="4"/><path class="g-steam" d="M12 -6 Q16 -11 12 -16" opacity=".5"/><path class="g-steam" d="M22 -6 Q26 -11 22 -16" opacity=".5"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="header-metrics" id="headerMetrics">
+    <div class="stat-chip s-live" data-metric="running" tabindex="0" role="button"><span class="n" id="statLive">-</span><span class="l">稼働中部署</span></div>
+    <div class="stat-chip s-alert" data-metric="alerts" tabindex="0" role="button"><span class="n" id="statAlert">-</span><span class="l">緊急アラート</span></div>
+    <div class="stat-chip s-pres" data-metric="pending" tabindex="0" role="button"><span class="n" id="statPres">-</span><span class="l">社長確認待ち</span></div>
+    <div class="stat-chip s-rev" data-metric="revenue" tabindex="0" role="button"><span class="n" id="statRev">-</span><span class="l">売上直結タスク</span></div>
+    <div id="opsBar" style="display:none"></div>
+  </div>
+</header>
+
+<div class="legend">
+  <span><span class="dot" style="background:#8fb96e"></span>稼働中</span>
+  <span><span class="dot" style="background:#dcb257"></span>確認待ち</span>
+  <span><span class="dot" style="background:#d6ab57"></span>社長確認待ち</span>
+  <span><span class="dot" style="background:#e0705a"></span>差し戻し／停止中（点滅）</span>
+  <span><span class="dot" style="background:#8a8171"></span>待機中</span>
+  <a href="office-map.html" style="color:var(--cyan); text-decoration:none; margin-left:auto;">AIネットワークマップ表示 →</a>
+</div>
+
+<div id="heatStrip" class="glass"></div>
+
+<div id="auditBox" class="glass" style="display:none; margin:0 10px 10px; padding:12px 18px;"></div>
+
+<div id="briefingBox" class="glass" style="display:none; margin:0 10px 10px; padding:14px 20px;"></div>
+
+<div id="errorBox" class="error-box" style="display:none"></div>
+
+<main id="app" style="display:none">
+  <div>
+    <div class="panel glass">
+      <h2>💰 収益状況</h2>
+      <div id="revenueSummary"></div>
+      <div id="revenueList"></div>
+    </div>
+    <div class="panel glass">
+      <h2>🔔 おすすめプロンプト</h2>
+      <div id="recommendedPrompts"></div>
+    </div>
+    <div class="panel glass">
+      <h2>⚡ 社長コックピット・最初の一手</h2>
+      <div id="heroTask"></div>
+      <div id="taskFolds"></div>
+    </div>
+    <div class="panel glass">
+      <h2>📡 承認待ちレーダー <span class="count" id="radarCount">0</span></h2>
+      <div id="radarList"></div>
+    </div>
+    <div class="panel glass">
+      <h2>☠ 放置すると危険なこと</h2>
+      <div id="dangerList"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel glass">
+      <h2>🏢 企業道ライブマップ <span class="count" id="deptCount">0</span></h2>
+      <div id="deptMapWrap">
+        <div id="deptMap"></div>
+      </div>
+    </div>
+    <div class="panel glass">
+      <h2>🚧 ボトルネック検出</h2>
+      <div id="bottleneckList"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel glass">
+      <h2>🕒 ライブタイムライン</h2>
+      <div id="timeline"></div>
+    </div>
+    <div class="panel glass">
+      <h2>🔔 AI学習部：吸収ログ</h2>
+      <div id="learningList"></div>
+    </div>
+    <div class="panel glass">
+      <h2>🕵️ 品質管理部の直近レビュー</h2>
+      <div id="qualityList"></div>
+    </div>
+    <div class="panel glass">
+      <h2>⚙ システム稼働状態</h2>
+      <div id="systemHealth"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  企業道ライブ状態.json を30秒ごとに自動更新。データ元：<code>（デモ用データ生成）</code>
+</footer>
+
+<script src="nav.js" data-active="mission-control"></script>
+<script src="command-palette.js"></script>
+<script src="mascot.js"></script>
+<script>
+const REFRESH_MS = 30000;
+let prevData = null;
+
+function wireUrlCopyBtn() {
+  const btn = document.getElementById("urlCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = window.location.href; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      document.body.removeChild(ta);
+    }
+    const orig = btn.textContent;
+    btn.textContent = "✓ コピーしました";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+  });
+}
+wireUrlCopyBtn();
+
+function renderRecommended() {
+  if (window.OSRecommendedPrompts && typeof window.OSRecommendedPrompts.render === "function") {
+    window.OSRecommendedPrompts.render("recommendedPrompts");
+  }
+}
+
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+function cls(s) { return (s || "").replace(/[（）() ]/g, ""); }
+function esc(s) { return (s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])); }
+
+function animateNumber(elm, to) {
+  const from = Number(elm.dataset.val || 0);
+  if (from === to) { elm.textContent = to; return; }
+  const dur = 500, start = performance.now();
+  function step(t) {
+    const p = Math.min(1, (t - start) / dur);
+    elm.textContent = Math.round(from + (to - from) * p);
+    if (p < 1) requestAnimationFrame(step); else elm.dataset.val = to;
+  }
+  requestAnimationFrame(step);
+}
+
+function parseLocalDate(s) {
+  const m = s && s.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+  if (!m) return NaN;
+  return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5]).getTime();
+}
+
+function renderHeader(data) {
+  const depts = data.departments || [];
+  const liveCount = depts.filter(d => d.status === "稼働中").length;
+  // 緊急アラート＝緊急(S)のみを数える。注意(A)や解消済みは含めない（2026-07-16是正）。
+  const ac = data.alertCounts || null;
+  const alertCount = ac ? ac.emergency : (data.alerts || []).filter(a => a.level === "S").length;
+  const presCount = depts.reduce((s,d) => s + (d.needsPresident||0), 0);
+  const revCount = (data.revenueRelated || []).length;
+
+  animateNumber(document.getElementById("statLive"), liveCount);
+  animateNumber(document.getElementById("statAlert"), alertCount);
+  animateNumber(document.getElementById("statPres"), presCount);
+  animateNumber(document.getElementById("statRev"), revCount);
+
+  const healthy = depts.filter(d => !["差し戻し","停止中","社長確認待ち"].includes(d.status)).length;
+  const pct = depts.length ? Math.round(healthy / depts.length * 100) : 100;
+  const circumference = 2 * Math.PI * 19;
+  const ring = document.getElementById("healthRing");
+  ring.setAttribute("stroke-dasharray", circumference.toFixed(1));
+  ring.setAttribute("stroke-dashoffset", (circumference * (1 - pct/100)).toFixed(1));
+  ring.style.stroke = pct >= 80 ? "var(--green)" : pct >= 50 ? "var(--yellow)" : "var(--red)";
+  document.getElementById("healthPct").textContent = pct + "%";
+
+  const lamp = document.getElementById("overallLamp");
+  lamp.className = "lamp" + (data.overallStatus === "注意" ? " warn" : "");
+
+  renderSparkline(data.history || []);
+
+  const fresh = document.getElementById("freshness");
+  fresh.textContent = "最終更新：" + data.lastUpdated;
+  fresh.className = "";
+  const ageMin = (Date.now() - parseLocalDate(data.lastUpdated)) / 60000;
+  if (isFinite(ageMin) && ageMin > 120) {
+    fresh.classList.add("stale");
+    fresh.textContent += `（⚠️${Math.round(ageMin/60)}時間未更新）`;
+  }
+}
+
+function renderHeatStrip(data) {
+  const strip = document.getElementById("heatStrip");
+  strip.innerHTML = "";
+  (data.departments || []).forEach(d => {
+    const color = {稼働中:"#8fb96e", 完了:"#7ea9c4", 確認待ち:"#dcb257", 社長確認待ち:"#d6ab57",
+      差し戻し:"#e0705a", 停止中:"#e0705a", エラー:"#e0705a", 待機中:"#8a8171"}[d.status] || "#8a8171";
+    strip.appendChild(el(`<div class="heat-dot" data-dept-id="${esc(d.id)}" tabindex="0" role="button"
+      title="${d.id} ${esc(d.name)}：${d.status}（クリックで詳細）" style="background:${color}; box-shadow:0 0 6px ${color}66;"></div>`));
+  });
+}
+
+function wireHeatStripClicks() {
+  const strip = document.getElementById("heatStrip");
+  const openFromEvent = (e) => {
+    const dot = e.target.closest(".heat-dot[data-dept-id]");
+    if (!dot) return;
+    const d = lastDepartments.find(x => x.id === dot.dataset.deptId);
+    if (d) openDeptModal(d);
+  };
+  strip.addEventListener("click", openFromEvent);
+  strip.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    openFromEvent(e);
+  });
+}
+wireHeatStripClicks();
+
+function renderSparkline(history) {
+  const svg = document.getElementById("sparkline");
+  if (!history.length) { svg.innerHTML = ""; return; }
+  const pts = history.slice(-20);
+  const w = 70, h = 30;
+  const max = 100, min = 0;
+  const coords = pts.map((p, i) => {
+    const x = pts.length > 1 ? (i / (pts.length - 1)) * w : w;
+    const y = h - ((p.healthPct - min) / (max - min)) * h;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  const last = pts[pts.length - 1];
+  const color = last.healthPct >= 80 ? "#8fb96e" : last.healthPct >= 50 ? "#dcb257" : "#e0705a";
+  svg.innerHTML = `<polyline points="${coords}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function renderAudit(data) {
+  // 厳しい監査（2026-07-16、社長指示）。OSの数字が信頼できるかを常時表示する。
+  // 「測る側が死ぬと事実が歪む」ため、OS自身が自分の数字を疑い、疑わしければ画面上部で警告する。
+  const box = document.getElementById("auditBox");
+  const a = data.audit;
+  if (!a) { box.style.display = "none"; return; }
+  const bad = (a.findings || []).filter(f => f.level === "CRITICAL" || f.level === "WARN");
+  if (a.trustworthy || bad.length === 0) {
+    // 問題なし：小さく「監査OK」だけ出す（数字は信頼できる、という積極的な表示）
+    box.style.display = "flex";
+    box.style.alignItems = "center";
+    box.style.gap = "10px";
+    box.style.borderLeft = "3px solid var(--green)";
+    box.innerHTML = `<span style="font-size:18px">🔍</span>
+      <span style="color:var(--green);font-weight:700">監査OK</span>
+      <span style="color:var(--muted);font-size:12px">OSの数字は実データと整合（${esc(a.generatedAt||"")}時点）</span>`;
+    return;
+  }
+  const hasCrit = bad.some(f => f.level === "CRITICAL");
+  box.style.display = "block";
+  box.style.borderLeft = `3px solid ${hasCrit ? "var(--red)" : "var(--yellow)"}`;
+  const rows = bad.map(f => {
+    const color = f.level === "CRITICAL" ? "var(--red)" : "var(--yellow)";
+    const tag = f.level === "CRITICAL" ? "重大" : "注意";
+    return `<div style="margin:3px 0;font-size:13px"><strong style="color:${color}">［${tag}］</strong> ${esc(f.message)}</div>`;
+  }).join("");
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <span style="font-size:18px">🔍</span>
+      <strong style="color:${hasCrit ? "var(--red)" : "var(--yellow)"}">厳しい監査：この画面の数字は一部あてにできません（重大${a.criticalCount}・注意${a.warnCount}）</strong>
+    </div>
+    ${rows}`;
+}
+
+function renderBriefing(data) {
+  const box = document.getElementById("briefingBox");
+  const b = data.aiBriefing;
+  const factual = data.factualBriefing;
+  // AI秘書ブリーフィング（Haiku）が古い/無いときは、13日前の文章を出す代わりに
+  // 事実ブリーフィング（実データの機械集計・API費用0）を出す。2026-07-16是正。
+  const aiUsable = b && b.text && !b.stale;
+  if (aiUsable) {
+    box.style.display = "flex";
+    box.innerHTML = `
+      <div class="brief-icon">🧠</div>
+      <div>
+        <div class="brief-text">${esc(b.text)}</div>
+        <div class="brief-meta">AI秘書によるブリーフィング（${esc(b.model||'AI')}生成・${esc(b.generatedAt||'')}） ※データからの推測であり断定ではありません</div>
+      </div>`;
+    return;
+  }
+  if (factual && factual.text) {
+    box.style.display = "flex";
+    const staleNote = (b && b.text && b.stale)
+      ? `（AI秘書の分析は${esc(b.generatedAt||'')}で古いため非表示）` : "";
+    box.innerHTML = `
+      <div class="brief-icon">📊</div>
+      <div>
+        <div class="brief-text">${esc(factual.text)}</div>
+        <div class="brief-meta">実データの自動集計（${esc(factual.generatedAt||'')}）${staleNote ? `<strong style="color:var(--yellow)">${staleNote}</strong>` : ""} ※AIではなく機械集計</div>
+      </div>`;
+    return;
+  }
+  box.style.display = "none";
+}
+
+function renderMvp(data) {
+  const m = data.mvpDepartment;
+  const cockpitHero = document.getElementById("heroTask");
+  const existing = document.getElementById("mvpBanner");
+  if (existing) existing.remove();
+  if (!m) return;
+  const banner = el(`<div id="mvpBanner" class="mvp-banner">🏆 <div><strong>本日のMVP：${m.id} ${esc(m.name)}</strong>（${esc(m.ai)}）<br><span style="color:var(--muted)">完了 ${m.completedTotal}件${m.delta>0?`（今回+${m.delta}）`:''}</span></div></div>`);
+  cockpitHero.parentElement.insertBefore(banner, cockpitHero);
+}
+
+function renderCockpit(data) {
+  const tasks = data.presidentTasks || [];
+  const hero = document.getElementById("heroTask");
+  if (tasks[0]) {
+    hero.innerHTML = "";
+    hero.appendChild(el(`<div class="cockpit-hero"><div class="tag">[${tasks[0].priority}] 今日の最初の一手</div><div class="title">${esc(tasks[0].title)}</div></div>`));
+  } else {
+    hero.innerHTML = `<div class="cockpit-hero empty"><div class="title">現在、緊急の社長タスクはありません</div></div>`;
+  }
+
+  const folds = document.getElementById("taskFolds");
+  folds.innerHTML = "";
+  tasks.slice(1, 5).forEach(t => {
+    folds.appendChild(el(`
+      <details class="task-fold" data-sev="${t.priority}">
+        <summary><span class="sev-badge">${t.priority}</span> ${esc(t.title.slice(0, 40))}${t.title.length>40?"…":""}</summary>
+        <div class="body">${esc(t.title)}<br>期限：${esc(t.deadline||"-")}</div>
+      </details>`));
+  });
+  if (tasks.length === 0) folds.innerHTML = "";
+
+  const radar = document.getElementById("radarList");
+  radar.innerHTML = "";
+  const withPending = (data.departments||[]).filter(d => d.needsPresident > 0);
+  document.getElementById("radarCount").textContent = withPending.length;
+  withPending.forEach(d => {
+    radar.appendChild(el(`<div class="radar-row"><span>${d.id} ${esc(d.name)}</span><span class="num">${d.needsPresident}件</span></div>`));
+  });
+  if (!withPending.length) radar.appendChild(el(`<div class="radar-row" style="opacity:.5">現在なし</div>`));
+
+  const danger = document.getElementById("dangerList");
+  danger.innerHTML = "";
+  (data.alerts||[]).filter(a=>a.level==="S").forEach(a => {
+    danger.appendChild(el(`<div class="danger-item"><strong>${esc(a.department)}</strong><br>${esc(a.message)}</div>`));
+  });
+  (data.alerts||[]).filter(a=>a.level!=="S").forEach(a => {
+    danger.appendChild(el(`<div class="danger-item" style="border-left-color:var(--orange); background:rgba(220,148,87,.06)"><strong>${esc(a.department)}</strong><br>${esc(a.message)}</div>`));
+  });
+  if (!(data.alerts||[]).length) danger.appendChild(el(`<div class="danger-item" style="border-left-color:var(--green); background:rgba(143,185,110,.06)">現在なし</div>`));
+
+  const rev = document.getElementById("revenueList");
+  rev.innerHTML = "";
+  // MRR・有料会員数は上の「収益状況」実績カードと重複表示になるためここでは除外する
+  const revItems = (data.revenueRelated||[]).filter(r => !/^(MRR|有料会員)[:：]/.test(r));
+  revItems.forEach(r => rev.appendChild(el(`<div class="revenue-item">${esc(r)}</div>`)));
+  if (!revItems.length) rev.appendChild(el(`<div class="revenue-item" style="opacity:.5">記録なし</div>`));
+
+  renderRevenueSummary(data);
+}
+
+let lastRevenueSummary = null;
+
+function renderRevenueSummary(data) {
+  const box = document.getElementById("revenueSummary");
+  const summary = data.revenueSummary;
+  lastRevenueSummary = summary;
+  if (!summary) {
+    box.innerHTML = `<div class="revenue-item" style="opacity:.5">実績データ未整備（（デモ用ダミー））</div>`;
+    return;
+  }
+  const mrr = summary.mrr != null ? `¥${summary.mrr.toLocaleString("ja-JP")}` : "未確認";
+  const users = summary.paidUsers != null ? `${summary.paidUsers.toLocaleString("ja-JP")}名` : "未確認";
+  box.innerHTML = "";
+  box.appendChild(el(`
+    <div class="rev-stat-row">
+      <div class="rev-stat"><span class="n">${esc(mrr)}</span><span class="l">MRR（実績）</span></div>
+      <div class="rev-stat"><span class="n">${esc(users)}</span><span class="l">有料会員数（実績）</span></div>
+    </div>
+    <div class="rev-meta">最終確認：${esc(summary.lastVerified||"-")}（${esc(summary.verifiedBy||"未確認")}）</div>`));
+  box.appendChild(el(`<button type="button" class="rev-detail-btn" id="revDetailBtn">📊 収益の詳細を見る →</button>`));
+  document.getElementById("revDetailBtn").addEventListener("click", () => openRevenueModal(summary));
+}
+
+function openRevenueModal(summary) {
+  closeDeptModal();
+  const overlay = el(`
+    <div class="modal-overlay" id="deptModalOverlay" role="dialog" aria-modal="true">
+      <div class="glass modal-box">
+        <button type="button" class="modal-close" aria-label="閉じる">✕</button>
+        <h3>💰 収益状況・詳細</h3>
+        <div class="modal-sub">ここに出るのは実績のみです。予測・シミュレーション値は下記の別ファイルを参照してください</div>
+        <div class="modal-section">
+          <div class="label">実績</div>
+          <div class="modal-metrics">
+            <span class="metric-pill">MRR ${esc(summary.mrr != null ? '¥'+summary.mrr.toLocaleString('ja-JP') : '未確認')}</span>
+            <span class="metric-pill">有料会員 ${esc(summary.paidUsers != null ? summary.paidUsers.toLocaleString('ja-JP')+'名' : '未確認')}</span>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="label">確認根拠</div>
+          <div class="modal-task-full">${esc(summary.source||"-")}</div>
+        </div>
+        <div class="modal-section" style="margin-bottom:0;">
+          <div class="label">関連ファイル（予測・料金設計・損益分岐点など）／クリックで内容を表示</div>
+          <div id="financeDocFiles"></div>
+          <div id="financeDocPreview" style="display:none; margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>`);
+  document.body.appendChild(overlay);
+
+  const filesBox = overlay.querySelector("#financeDocFiles");
+  const preview = overlay.querySelector("#financeDocPreview");
+  const files = summary.detailFiles || [];
+  if (files.length === 0) {
+    filesBox.appendChild(el(`<div class="modal-file">-</div>`));
+  } else {
+    files.forEach(f => {
+      const item = el(`
+        <button type="button" class="modal-file" style="margin-bottom:6px;">
+          📄 ${esc(f.label)}<br><span style="color:var(--dim); font-size:11px;">${esc(f.path)}</span>
+        </button>`);
+      item.addEventListener("click", () => loadFinanceDoc(f.path, f.label, preview));
+      filesBox.appendChild(item);
+    });
+  }
+
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeDeptModal(); });
+  overlay.querySelector(".modal-close").addEventListener("click", closeDeptModal);
+  document.addEventListener("keydown", escCloseModal);
+}
+
+// 関連ファイル（財務部ドキュメント）の中身を /api/finance-doc から取得してモーダル内に表示する。
+// サーバー側はホワイトリスト（（デモ用ダミー） のdetailFiles）に完全一致するpathしか
+// 返さない設計。取得したcontentは必ずesc()でHTMLエスケープしてから<pre>に入れる（生HTML挿入禁止）。
+async function loadFinanceDoc(path, label, previewEl) {
+  previewEl.style.display = "block";
+  previewEl.innerHTML = "";
+  previewEl.appendChild(el(`<div class="modal-file">読み込み中…</div>`));
+
+  let res;
+  try {
+    res = await fetch(`/api/finance-doc?path=${encodeURIComponent(path)}`);
+  } catch (err) {
+    previewEl.innerHTML = "";
+    previewEl.appendChild(el(`<div class="modal-file finance-doc-error">⚠ 通信エラーが発生しました</div>`));
+    return;
+  }
+
+  let data = null;
+  try { data = await res.json(); } catch (err) { data = null; }
+
+  if (!res.ok || !data || data.ok !== true) {
+    const msg = (data && data.error) ? data.error : `読み込みに失敗しました（HTTP ${res.status}）`;
+    previewEl.innerHTML = "";
+    previewEl.appendChild(el(`<div class="modal-file finance-doc-error">⚠ ${esc(msg)}</div>`));
+    return;
+  }
+
+  previewEl.innerHTML = "";
+  previewEl.appendChild(el(`<div class="finance-doc-preview-label">📄 ${esc(label)}</div>`));
+  previewEl.appendChild(el(`<pre class="finance-doc-pre">${esc(data.content || "")}</pre>`));
+}
+
+// 色だけに頼らない状態表示用アイコン（WCAG配慮：色覚特性に関わらず区別できるように）
+function statusIcon(status) {
+  return {
+    "稼働中": "▶", "完了": "✓", "確認待ち": "?", "社長確認待ち": "★",
+    "差し戻し": "!", "停止中": "■", "エラー": "!", "待機中": "‖",
+  }[status] || "・";
+}
+
+let lastDepartments = [];
+let lastMvpId = null;
+
+function renderDepts(data) {
+  const map = document.getElementById("deptMap");
+  map.innerHTML = "";
+  document.getElementById("deptCount").textContent = (data.departments||[]).length;
+  const mvpId = data.mvpDepartment && data.mvpDepartment.id;
+  lastDepartments = data.departments || [];
+  lastMvpId = mvpId;
+  (data.departments||[]).forEach(d => {
+    const light = cls(d.status);
+    const changed = prevData && didDeptChange(prevData, d);
+    const pills = [
+      `<span class="metric-pill">進行中${d.inProgress||0}</span>`,
+      `<span class="metric-pill">完了${d.completed||0}</span>`,
+      d.unverified > 0 ? `<span class="metric-pill warn">未確認${d.unverified}</span>` : "",
+      d.needsPresident > 0 ? `<span class="metric-pill hot">承認待ち${d.needsPresident}</span>` : "",
+    ].filter(Boolean).join("");
+    map.appendChild(el(`
+      <div class="dept-card glass ${changed?'flash':''}" data-dept-id="${esc(d.id)}" tabindex="0" role="button" aria-haspopup="dialog" title="品質:${esc(d.qualityStatus)}｜負荷:${esc(d.load||'-')}｜クリックで詳細を表示">
+        ${d.id === mvpId ? '<span class="mvp-badge-on-card">🏆</span>' : ''}
+        <div class="top-row">
+          <span class="status-light light-${light}" aria-label="${esc(d.status)}">${statusIcon(d.status)}</span>
+          <h3>${d.id} ${esc(d.name)}</h3>
+          <span class="ai-badge">${esc((d.ai||"🙂").split(" ")[0])}</span>
+        </div>
+        <div class="task">${esc(d.currentTask||"")}</div>
+        <div class="metric-row">${pills}</div>
+        <div class="foot"><span>${esc(d.status)}</span><span>${esc(d.lastUpdated)}</span></div>
+      </div>`));
+  });
+}
+function didDeptChange(prev, d) {
+  const p = (prev.departments||[]).find(x => x.id === d.id);
+  return p && (p.status !== d.status || p.qualityStatus !== d.qualityStatus);
+}
+
+// ===== 部署詳細モーダル：カードをクリック／Enter・Spaceで直接詳細を確認できるようにする =====
+function escCloseModal(e) { if (e.key === "Escape") closeDeptModal(); }
+
+function closeDeptModal() {
+  const existing = document.getElementById("deptModalOverlay");
+  if (existing) existing.remove();
+  document.removeEventListener("keydown", escCloseModal);
+}
+
+function itemSection(label, items, total) {
+  if (!items || !items.length) return "";
+  const note = (typeof total === "number" && total > items.length)
+    ? `<div class="modal-item-note">全${total}件中、直近${items.length}件を表示（全文は元ファイル参照）</div>`
+    : "";
+  return `
+        <div class="modal-section">
+          <div class="label">${esc(label)}</div>
+          <ul class="modal-item-list">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+          ${note}
+        </div>`;
+}
+
+function openDeptModal(d) {
+  closeDeptModal();
+  const light = cls(d.status);
+  const isMvp = lastMvpId === d.id;
+  const metrics = [
+    `<span class="metric-pill">進行中 ${d.inProgress||0}</span>`,
+    `<span class="metric-pill">完了 ${d.completed||0}</span>`,
+    d.unverified > 0 ? `<span class="metric-pill warn">未確認 ${d.unverified}</span>` : "",
+    d.needsPresident > 0 ? `<span class="metric-pill hot">社長承認待ち ${d.needsPresident}</span>` : "",
+  ].filter(Boolean).join("");
+  const overlay = el(`
+    <div class="modal-overlay" id="deptModalOverlay" role="dialog" aria-modal="true">
+      <div class="glass modal-box">
+        <button type="button" class="modal-close" aria-label="閉じる">✕</button>
+        <h3><span class="status-light light-${light}" aria-label="${esc(d.status)}">${statusIcon(d.status)}</span>${esc(d.id)} ${esc(d.name)}${isMvp ? " 🏆" : ""}</h3>
+        <div class="modal-sub">${esc(d.ai||"")}｜状態：${esc(d.status)}｜品質判定：${esc(d.qualityStatus||"-")}｜負荷：${esc(d.load||"-")}</div>
+        <div class="modal-section">
+          <div class="label">現在の作業</div>
+          <div class="modal-task-full">${esc(d.currentTask || "（記録なし）")}</div>
+        </div>
+        <div class="modal-section">
+          <div class="label">指標</div>
+          <div class="modal-metrics">${metrics}</div>
+        </div>
+        ${itemSection("社長判断待ちの内容", d.presidentItems, d.needsPresident)}
+        ${itemSection("未確認の内容", d.unverifiedItems, d.unverified)}
+        ${itemSection("完了した項目（直近）", d.completedItems, d.completed)}
+        ${itemSection("進行中の項目", d.inProgressItems, d.inProgress)}
+        <div class="modal-section">
+          <div class="label">最終更新</div>
+          <div>${esc(d.lastUpdated||"-")}</div>
+        </div>
+        <div class="modal-section" style="margin-bottom:0;">
+          <div class="label">詳細ファイル（このPC内）</div>
+          <div class="modal-file">${esc(d.sourceFile||"-")}</div>
+          <div style="margin-top:10px;"><a class="modal-link" href="/instructions">📥 この部署宛の指示状況を確認 →</a></div>
+        </div>
+      </div>
+    </div>`);
+  document.body.appendChild(overlay);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeDeptModal(); });
+  overlay.querySelector(".modal-close").addEventListener("click", closeDeptModal);
+  document.addEventListener("keydown", escCloseModal);
+}
+
+function wireDeptCardClicks() {
+  const map = document.getElementById("deptMap");
+  map.addEventListener("click", (e) => {
+    const card = e.target.closest(".dept-card");
+    if (!card) return;
+    const d = lastDepartments.find(x => x.id === card.dataset.deptId);
+    if (d) openDeptModal(d);
+  });
+  map.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".dept-card");
+    if (!card) return;
+    e.preventDefault();
+    const d = lastDepartments.find(x => x.id === card.dataset.deptId);
+    if (d) openDeptModal(d);
+  });
+}
+wireDeptCardClicks();
+
+function renderBottlenecks(data) {
+  const bn = document.getElementById("bottleneckList");
+  bn.innerHTML = "";
+  (data.bottlenecks||[]).forEach(b => {
+    bn.appendChild(el(`<div class="danger-item" style="border-left-color:${b.severity==='S'?'var(--red)':'var(--orange)'}"><strong>[${b.severity}] ${esc(b.department)}</strong> / ${esc(b.type)}<br><span style="color:var(--muted)">${esc(b.description)}</span></div>`));
+  });
+  if (!(data.bottlenecks||[]).length) bn.appendChild(el(`<div class="danger-item" style="border-left-color:var(--green)">検出なし</div>`));
+}
+
+function sevIcon(sev) {
+  return {S:"🔴", A:"🟠", B:"🟡", C:"⚪"}[sev] || "🔵";
+}
+
+function renderTimeline(data) {
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = "";
+  const items = (data.timeline||[]).slice().reverse();
+  // 同一source+eventの連続をグループ化
+  const grouped = [];
+  for (const e of items) {
+    const last = grouped[grouped.length-1];
+    if (last && last.source === e.source && last.event === e.event) {
+      last.count++; last.lastTime = e.time;
+    } else {
+      grouped.push({ ...e, count: 1, lastTime: e.time });
+    }
+  }
+  grouped.slice(0, 30).forEach((e, i) => {
+    // イベント文の先頭に実ラベル（"[S] ..."等）があれば優先する（2026-07-05、総合修正監査で修正。
+    // timeline.htmlの同種バグと同じ原因：推定ロジックだけで色分けし実ラベルを無視していた）
+    const labeled = e.event.match(/^\[(S|A|B|C)\]/);
+    const sev = labeled ? labeled[1] : (/S判定|停止|差し戻し|エラー/.test(e.event) ? "S" : (i < 3 ? "A" : "C"));
+    const orderMatch = e.event.match(/ORD-\d{8}-\d{3}/);
+    const dest = orderMatch ? "/instructions" : "timeline.html";
+    const item = el(`
+      <div class="tl-item sev-${sev}" tabindex="0" role="link" title="クリックで${orderMatch ? '指示一覧' : 'タイムライン全体'}へ">
+        <span class="tl-icon">${sevIcon(sev)}</span>
+        <span class="tl-time">${esc(e.time)}</span>
+        <span>[${esc(e.source)}] ${esc(e.event)}${e.count>1?`<span class="tl-group-badge">×${e.count}</span>`:""}</span>
+      </div>`);
+    item.style.cursor = "pointer";
+    item.addEventListener("click", () => { window.location.href = dest; });
+    item.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); window.location.href = dest; }
+    });
+    tl.appendChild(item);
+  });
+  if (!grouped.length) tl.appendChild(el(`<div class="tl-item">本日分の記録なし</div>`));
+}
+
+function renderLearning(data) {
+  const ll = document.getElementById("learningList");
+  ll.innerHTML = "";
+  (data.learningHighlights||[]).forEach(h => {
+    ll.appendChild(el(`<div class="revenue-item" style="border-left-color:var(--purple); background:rgba(172,145,204,.07)">🧠 ${esc(h)}</div>`));
+  });
+  if (!(data.learningHighlights||[]).length) ll.appendChild(el(`<div class="revenue-item" style="opacity:.5">記録なし</div>`));
+
+  const ql = document.getElementById("qualityList");
+  ql.innerHTML = "";
+  (data.qualityHighlights||[]).slice().reverse().forEach(h => {
+    ql.appendChild(el(`<div class="tl-item sev-C"><span class="tl-icon">🕵️</span><span>${esc(h.date)} ${esc(h.dept)}／${esc(h.target)}<br><span style="color:var(--dim)">判定：${esc(h.verdict)}</span></span></div>`));
+  });
+}
+
+function renderSystemHealth(data) {
+  const sh = data.systemHealth || {};
+  const box = document.getElementById("systemHealth");
+  box.innerHTML = "";
+  const rows = [
+    { label: "Discord通知", value: sh.lastDiscordNotify ? `最終送信 ${sh.lastDiscordNotify}` : "送信記録なし", ok: !!sh.lastDiscordNotify },
+    { label: "全社イベントログ", value: sh.eventLogActive ? "稼働中" : "未検出", ok: !!sh.eventLogActive },
+    { label: "ライブマップ", value: sh.liveMapActive ? "稼働中（このページ）" : "未検出", ok: !!sh.liveMapActive },
+    { label: "自動更新", value: "手動実行（30秒間隔の常駐化は社長承認待ち）", ok: null },
+  ];
+  rows.forEach(r => {
+    const icon = r.ok === null ? "・" : (r.ok ? "✓" : "!");
+    const color = r.ok === null ? "var(--muted)" : (r.ok ? "var(--green)" : "var(--red)");
+    box.appendChild(el(`<div class="tl-item sev-C"><span class="tl-icon" style="color:${color}">${icon}</span><span>${esc(r.label)}：${esc(r.value)}</span></div>`));
+  });
+}
+
+let lastMetricsData = null;
+
+function renderOpsBar(data) {
+  lastMetricsData = data;
+  const depts = data.departments || [];
+  const total = depts.length || 1;
+  const running = depts.filter(d=>d.status==="稼働中").length;
+  const unverified = depts.reduce((s,d)=>s+(d.unverified||0),0);
+  const rejected = depts.filter(d=>["差し戻し","停止中"].includes(d.status)).length;
+  const completedSum = depts.reduce((s,d)=>s+(d.completed||0),0);
+  const learnShared = depts.filter(d=>d.learningShared).length;
+  const ageMin = (Date.now() - parseLocalDate(data.lastUpdated)) / 60000;
+  const sysHealthy = isFinite(ageMin) ? ageMin < 120 : false;
+
+  const bar = document.getElementById("opsBar");
+  bar.style.display = "contents";
+  bar.innerHTML = "";
+  // 社長確認待ち・売上直結度はヘッダーのstat-chipと重複するためここでは出さない
+  // 稼働率＝実務部署（支援部署を除く）のうち関与している割合。支援部署の"待機中"で薄めない（2026-07-16是正）。
+  const util = data.utilization;
+  const utilValue = util ? util.rate + "%" : Math.round(running/total*100)+"%";
+  const utilLabel = util ? "実務稼働率" : "全体稼働率";
+  const meters = [
+    { metric: "utilization", label: utilLabel, value: utilValue, color: "var(--green)" },
+    { metric: "unverified", label: "未確認タスク", value: unverified, color: "var(--yellow)" },
+    { metric: "rejected", label: "差し戻し", value: rejected, color: "var(--red)" },
+    { metric: "completed", label: "完了(概算)", value: completedSum, color: "var(--cyan)" },
+    { metric: "learning", label: "AI学習共有", value: learnShared+"/"+total, color: "var(--purple)" },
+    { metric: "sysHealth", label: "システム健全性", value: sysHealthy ? "正常" : "⚠️要確認", color: sysHealthy ? "var(--green)" : "var(--red)" },
+  ];
+  meters.forEach(m => bar.appendChild(el(`<div class="meter" data-metric="${m.metric}" tabindex="0" role="button"><div class="ring-num" style="color:${m.color}">${m.value}</div><div class="ring-cap">${m.label}</div></div>`)));
+}
+
+function metricBreakdown(metric, data) {
+  const depts = data.departments || [];
+  const total = depts.length || 1;
+  switch (metric) {
+    case "running":
+    case "utilization": {
+      const running = depts.filter(d => d.status === "稼働中");
+      return { title: "稼働中部署", rows: running.length
+        ? running.map(d => ({ text: `${d.id} ${d.name}（${d.ai||""}）`, dept: d.name }))
+        : [{ text: "現在、稼働中の部署はありません" }] };
+    }
+    case "alerts": {
+      const alerts = data.alerts || [];
+      return { title: "緊急アラート", rows: alerts.length
+        ? alerts.map(a => ({ text: `[${a.level}] ${a.department}：${a.message}`, dept: a.department }))
+        : [{ text: "現在なし" }] };
+    }
+    case "pending": {
+      const pending = depts.filter(d => d.needsPresident > 0);
+      return { title: "社長確認待ち", rows: pending.length
+        ? pending.map(d => ({ text: `${d.id} ${d.name}：${d.needsPresident}件`, dept: d.name }))
+        : [{ text: "現在なし" }] };
+    }
+    case "revenue": {
+      const items = data.revenueRelated || [];
+      return { title: "売上直結タスク", rows: items.length ? items.map(r => ({ text: r })) : [{ text: "記録なし" }] };
+    }
+    case "unverified": {
+      const items = depts.filter(d => d.unverified > 0);
+      return { title: "未確認タスク", rows: items.length
+        ? items.map(d => ({ text: `${d.id} ${d.name}：${d.unverified}件`, dept: d.name }))
+        : [{ text: "現在なし" }] };
+    }
+    case "rejected": {
+      const items = depts.filter(d => ["差し戻し","停止中"].includes(d.status));
+      return { title: "差し戻し／停止中", rows: items.length
+        ? items.map(d => ({ text: `${d.id} ${d.name}（${d.status}）`, dept: d.name }))
+        : [{ text: "現在なし" }] };
+    }
+    case "completed": {
+      const items = depts.filter(d => (d.completed||0) > 0).sort((a,b) => (b.completed||0)-(a.completed||0));
+      return { title: "完了（概算・部署別）", rows: items.length
+        ? items.map(d => ({ text: `${d.id} ${d.name}：${d.completed}件`, dept: d.name }))
+        : [{ text: "記録なし" }] };
+    }
+    case "learning": {
+      const shared = depts.filter(d => d.learningShared);
+      const notShared = depts.filter(d => !d.learningShared);
+      return { title: "AI学習共有状況", rows: [
+        { text: `共有済み（${shared.length}/${total}）：${shared.map(d=>d.id).join("、") || "なし"}` },
+        { text: `未共有：${notShared.map(d=>d.id).join("、") || "なし"}` },
+      ] };
+    }
+    case "sysHealth": {
+      const ageMin = (Date.now() - parseLocalDate(data.lastUpdated)) / 60000;
+      return { title: "システム健全性", rows: [
+        { text: `最終更新：${data.lastUpdated}` },
+        { text: isFinite(ageMin) ? `経過：約${Math.round(ageMin)}分` : "経過時間不明" },
+      ] };
+    }
+    default:
+      return null;
+  }
+}
+
+function openMetricModal(metric) {
+  if (!lastMetricsData) return;
+  const info = metricBreakdown(metric, lastMetricsData);
+  if (!info) return;
+  closeDeptModal();
+  const overlay = el(`
+    <div class="modal-overlay" id="deptModalOverlay" role="dialog" aria-modal="true">
+      <div class="glass modal-box">
+        <button type="button" class="modal-close" aria-label="閉じる">✕</button>
+        <h3>${esc(info.title)}</h3>
+        <div class="modal-section" style="margin-bottom:0;">
+          ${info.rows.map(r => r.dept
+            ? `<button type="button" class="metric-row-item metric-row-link" data-dept="${esc(r.dept)}">${esc(r.text)}<span class="metric-row-arrow">🔍 部署の詳細を見る →</span></button>`
+            : `<div class="metric-row-item">${esc(r.text)}</div>`
+          ).join("")}
+        </div>
+      </div>
+    </div>`);
+  document.body.appendChild(overlay);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) { closeDeptModal(); return; }
+    const link = e.target.closest(".metric-row-link");
+    if (!link) return;
+    // 以前はここから sessions.html?q=<部署名> へ飛ばしていたが、Claude Codeセッションの
+    // タイトルはAIが生成した要約文で部署名と一致する保証がなく、「4件のはずが1件しか
+    // 出ない／無関係な結果が出る」という報告が2026-07-05・07-06と2回続いた。
+    // セッション検索は部署の実績とは無関係なので、代わりに実データを持つ部署詳細モーダルを開く
+    const dept = lastDepartments.find(x => x.name === link.dataset.dept);
+    if (dept) { closeDeptModal(); openDeptModal(dept); }
+  });
+  overlay.querySelector(".modal-close").addEventListener("click", closeDeptModal);
+  document.addEventListener("keydown", escCloseModal);
+}
+
+function wireHeaderMetricsClicks() {
+  const wrap = document.getElementById("headerMetrics");
+  const openFromEvent = (e) => {
+    const el2 = e.target.closest("[data-metric]");
+    if (!el2) return;
+    openMetricModal(el2.dataset.metric);
+  };
+  wrap.addEventListener("click", openFromEvent);
+  wrap.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    openFromEvent(e);
+  });
+}
+wireHeaderMetricsClicks();
+
+function checkDesktopNotifications(data) {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "default") Notification.requestPermission();
+  if (Notification.permission !== "granted" || !prevData) return;
+  const prevMsgs = new Set((prevData.alerts||[]).map(a=>a.message));
+  const newS = (data.alerts||[]).filter(a => a.level === "S" && !prevMsgs.has(a.message));
+  newS.forEach(a => {
+    try { new Notification("🔴 企業道：緊急アラート", { body: `${a.department}：${a.message}`, silent: false }); } catch (e) {}
+  });
+}
+
+
+// ===== 常駐マスコットへイベント連動（装飾のみ・実データ非変更） =====
+var _mCompleted=null,_mDiscord=false,_mState="",_mPend=0;
+function mascotEvents(data){
+  if(!window.OSMascot) return;
+  try{
+    var depts=data.departments||[];
+    var completed=depts.reduce(function(s,d){return s+(d.completed||0);},0);
+    var pending=depts.reduce(function(s,d){return s+(d.needsPresident||0);},0);
+    var alerts=(data.alerts||[]);
+    var state=alerts.some(function(a){return a.level==="S";})?"error":(pending>0?"pending":(alerts.length===0?"healthy":"warn"));
+    OSMascot.updateStats({tasks:completed,approvals:pending});
+    if(state!==_mState){
+      if(state==="error") OSMascot.emit("system_error");
+      else if(state==="pending") OSMascot.emit("approval_pending");
+      else if(state==="healthy") OSMascot.emit("system_healthy");
+      _mState=state;
+    }
+    // 放置：承認待ちが続いたら、たまに知らせる（プレッシャー弱め）
+    if(state==="pending"){ _mPend++; if(_mPend>=3 && _mPend%3===0) OSMascot.emit("idle_task",{el:document.querySelector('[data-mascot-type=\"approval\"]')}); } else { _mPend=0; }
+    if(_mCompleted!==null && completed>_mCompleted) OSMascot.emit("task_completed");
+    _mCompleted=completed;
+    var sh=data.systemHealth||{};
+    if(sh.lastDiscordNotify && !_mDiscord){ _mDiscord=true; OSMascot.emit("discord_connected"); }
+  }catch(e){}
+}
+
+function render(data) {
+  document.getElementById("errorBox").style.display = "none";
+  document.getElementById("app").style.display = "grid";
+  checkDesktopNotifications(data);
+  renderHeader(data);
+  renderHeatStrip(data);
+  renderAudit(data);
+  renderBriefing(data);
+  renderCockpit(data);
+  renderMvp(data);
+  renderDepts(data);
+  renderBottlenecks(data);
+  renderTimeline(data);
+  renderLearning(data);
+  renderSystemHealth(data);
+  renderOpsBar(data);
+  renderRecommended();
+  mascotEvents(data);
+  prevData = data;
+}
+
+async function load() {
+  try {
+    const res = await fetch("企業道ライブ状態.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    render(await res.json());
+  } catch (e) {
+    document.getElementById("app").style.display = "none";
+    document.getElementById("opsBar").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    if(window.OSMascot) OSMascot.emit("system_error");
+    box.innerHTML = `<strong>データを読み込めませんでした。</strong><br>
+      理由：${e.message}<br><br>
+      よくある原因：<br>
+      ・file:// で直接開いている（ブラウザのCORS制限でJSONを読めません）<br>
+      　→ <code>python （デモサーバー）</code> を実行してから
+      <code>http://127.0.0.1:8765/</code> を開いてください（スマホから見る場合は <code>--lan</code> を追加）<br>
+      ・企業道ライブ状態.json がまだ生成されていない<br>
+      　→ <code>python （デモ用データ生成）</code> を実行してください`;
+  }
+}
+
+load();
+setInterval(load, REFRESH_MS);
+</script>
+<script src="demo-banner.js"></script>
+</body>
+</html>

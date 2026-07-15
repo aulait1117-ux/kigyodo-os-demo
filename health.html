@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業道 システム稼働状態</title>
+<style>
+  :root {
+    color-scheme: dark;
+    /* ポートフォリオ調テーマ（2026-07-07 社長要望で移植）。緑=正常/赤=異常などの状態色は視認性維持のため据え置き */
+    --bg0: #16140f; --bg1: #1c1913; --bg2: #211d15;
+    --glass: rgba(240,234,220,.028); --glass2: rgba(240,234,220,.045);
+    --border: rgba(240,234,220,.09); --border-strong: rgba(240,234,220,.16);
+    --text: #f0eadc; --muted: #9c937f; --dim: #726b59;
+    --cyan: #8fb0a0; --purple: #ac91cc; --green: #8fb96e; --gold: #d6ab57;
+    --yellow: #dcb257; --orange: #dc9457; --red: #e0705a; --gray: #8a8171;
+    --accent: #8fb0a0; --accent-dim: rgba(143,176,160,.14);
+    --serif: "Times New Roman",Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+  body {
+    background: var(--bg0);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 20% -10%, rgba(143,176,160,.10), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 90% 0%, rgba(172,145,204,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0) 40%, var(--bg0));
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(240,234,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,234,220,.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    animation: gridDrift 60s linear infinite;
+    opacity: .5;
+  }
+  @keyframes gridDrift { from { background-position: 0 0, 0 0; } to { background-position: 84px 84px, 84px 84px; } }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,234,220,.03);
+  }
+
+  main { max-width: 980px; margin: 0 auto; padding: 16px 10px 40px; position: relative; z-index: 1; }
+
+  @media (max-width: 640px) {
+    main { padding: 10px 6px 24px; }
+    .page-head { padding: 12px 14px; }
+    .page-head h1 { font-size: 15px; }
+  }
+
+  .page-head { padding: 16px 20px; margin-bottom: 12px; }
+  .page-head h1 { margin: 0 0 4px; font-size: 19px; letter-spacing: .02em; }
+  .page-head .sub { font-size: 12px; color: var(--muted); }
+  #freshness { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  #freshness.stale { color: var(--red); font-weight: bold; }
+
+  .panel { padding: 14px 16px; margin-bottom: 12px; }
+  .panel h2 { font-size: 11px; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; display:flex; align-items:center; gap:6px; }
+  .panel h2 .count { color: var(--text); background: rgba(240,234,220,.06); border-radius: 999px; padding: 1px 8px; font-size: 10px; }
+
+  .health-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .health-card {
+    padding: 14px; border-radius: 10px; background: rgba(240,234,220,.03);
+    border: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start;
+  }
+  .health-card .icon { font-size: 20px; width: 26px; text-align: center; flex-shrink: 0; }
+  /* flex子のテキスト側に min-width:0 が無いと、長い英数字トークン（send_raw() 等）が
+     カード幅を超えて画面端まではみ出す不具合があったため追加 */
+  .health-card .hc-body { flex: 1; min-width: 0; }
+  .health-card .label { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .04em; }
+  .health-card .value { font-size: 13.5px; line-height: 1.5; overflow-wrap: break-word; word-break: break-word; }
+  .health-card.ok { border-color: rgba(143,185,110,.35); box-shadow: 0 0 18px rgba(143,185,110,.06); }
+  .health-card.ok .value { color: var(--green); }
+  .health-card.warn { border-color: rgba(224,112,90,.4); box-shadow: 0 0 18px rgba(224,112,90,.08); }
+  .health-card.warn .value { color: var(--red); }
+  .health-card.unknown { border-color: var(--border); }
+  .health-card.unknown .value { color: var(--muted); }
+  .badge-tag { display:inline-block; font-size: 9.5px; padding: 1px 7px; border-radius: 999px; margin-top: 6px; }
+  .badge-ok { background: rgba(143,185,110,.15); color: var(--green); }
+  .badge-warn { background: rgba(224,112,90,.15); color: var(--red); }
+  .badge-unknown { background: rgba(240,234,220,.06); color: var(--muted); }
+
+  .overall-strip { display: flex; align-items: center; gap: 14px; padding: 16px 20px; margin-bottom: 12px; }
+  .overall-strip .ring-wrap { display: flex; align-items: center; gap: 10px; }
+  .overall-strip .ring-label { font-size: 11px; color: var(--muted); }
+  .overall-strip .ring-label b { display: block; font-size: 16px; color: var(--text); }
+  .overall-strip .summary-text { font-size: 12.5px; color: var(--muted); flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; }
+
+  .note-box {
+    padding: 12px 16px; border-radius: 10px; background: rgba(220,178,87,.06);
+    border: 1px solid rgba(220,178,87,.3); font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 4px;
+  }
+  .note-box strong { color: var(--yellow); }
+
+  .error-box { background: #2a1414; border: 1px solid var(--red); border-radius: 12px; padding: 16px; margin: 16px 10px; font-size: 13px; }
+  footer { padding: 16px; text-align: center; color: var(--dim); font-size: 11px; position: relative; z-index:1; }
+
+  /* ===== 共通：ヘルプ一言／URLコピー ===== */
+  .page-help { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .url-copy-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(240,234,220,.05); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 6px 11px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+    transition: background .15s ease, color .15s ease; margin-top: 8px;
+  }
+  .url-copy-btn:hover { background: rgba(240,234,220,.09); color: var(--text); }
+  .url-copy-btn.copied { background: rgba(143,185,110,.18); border-color: var(--green); color: var(--green); }
+</style>
+<link rel="stylesheet" href="os-theme.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<div id="os-nav"></div>
+
+<main>
+  <div class="page-head glass">
+    <h1>⚙ 企業道 システム稼働状態</h1>
+    <div class="page-help">ここでは企業道OSの各システムが正常に動いているかを確認できます</div>
+    <div class="sub">Discord通知・全社イベントログ・ライブマップ・プロンプト索引の実データに基づく健全性表示</div>
+    <div id="freshness">読み込み中...</div>
+    <button type="button" class="url-copy-btn" id="urlCopyBtn">🔗 この画面のURLをコピー</button>
+  </div>
+
+  <div id="errorBox" class="error-box" style="display:none"></div>
+
+  <div id="app" style="display:none">
+    <div class="overall-strip glass">
+      <div class="ring-wrap">
+        <svg width="46" height="46" viewBox="0 0 46 46">
+          <circle cx="23" cy="23" r="19" fill="none" stroke="rgba(240,234,220,.08)" stroke-width="5"/>
+          <circle id="healthRing" cx="23" cy="23" r="19" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-dasharray="119" stroke-dashoffset="119" transform="rotate(-90 23 23)"/>
+        </svg>
+        <div class="ring-label"><b id="healthPct">--%</b>全社健全性</div>
+      </div>
+      <div class="summary-text" id="summaryText"></div>
+    </div>
+
+    <div class="panel glass">
+      <h2>📡 システム基盤の状態 <span class="count" id="healthCount">0</span></h2>
+      <div class="health-grid" id="healthGrid"></div>
+    </div>
+
+    <div class="panel glass">
+      <h2>📚 プロンプトライブラリ</h2>
+      <div class="health-grid" id="promptGrid"></div>
+    </div>
+
+    <div class="panel glass">
+      <h2>🛑 緊急停止・Discord指示キュー <span class="count" id="discordOpsCount">0</span></h2>
+      <div class="health-grid" id="discordOpsGrid"></div>
+    </div>
+
+    <div class="panel glass">
+      <h2>ℹ 未確認の項目について</h2>
+      <div class="note-box">
+        このプロジェクトには「実データの裏付けがない状態表示は作らない」というルールがある。
+        以下は現時点でこのコードベース内に実データソースが存在しないため、意図的に「未確認」として表示している：
+        <br><br>
+        ・<strong>自動実行スケジューラー</strong>＝定期実行の常駐化は社長承認待ち（現状は手動実行のみ）<br>
+        ・<strong>Webhook設定</strong>＝Discord送信は通知方式（デモ）であり、Webhook URL設定は本コードベースに存在しない<br>
+        ・<strong>API接続（外部サービス全般）</strong>＝個別の疎通確認ログを収集する仕組みが未実装
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  企業道ライブ状態.json（systemHealth）を直接参照。データ元：<code>（デモ用データ生成）</code>
+</footer>
+
+<script src="nav.js" data-active="health"></script>
+<script src="command-palette.js"></script>
+<script>
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+function esc(s) { return (s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])); }
+
+function wireUrlCopyBtn() {
+  const btn = document.getElementById("urlCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(window.location.href); } catch (e) {}
+    const orig = btn.textContent;
+    btn.textContent = "✓ コピーしました";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+  });
+}
+wireUrlCopyBtn();
+
+function parseLocalDate(s) {
+  const m = s && s.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+  if (!m) return NaN;
+  return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5]).getTime();
+}
+
+function renderFreshness(data) {
+  const fresh = document.getElementById("freshness");
+  fresh.textContent = "最終更新：" + data.lastUpdated;
+  fresh.className = "";
+  const ageMin = (Date.now() - parseLocalDate(data.lastUpdated)) / 60000;
+  if (isFinite(ageMin) && ageMin > 120) {
+    fresh.classList.add("stale");
+    fresh.textContent += `（⚠️${Math.round(ageMin/60)}時間未更新）`;
+  }
+  return ageMin;
+}
+
+function renderOverallRing(data, ageMin) {
+  const depts = data.departments || [];
+  const healthy = depts.filter(d => !["差し戻し","停止中","社長確認待ち"].includes(d.status)).length;
+  const pct = depts.length ? Math.round(healthy / depts.length * 100) : 100;
+  const circumference = 2 * Math.PI * 19;
+  const ring = document.getElementById("healthRing");
+  ring.setAttribute("stroke-dasharray", circumference.toFixed(1));
+  ring.setAttribute("stroke-dashoffset", (circumference * (1 - pct/100)).toFixed(1));
+  ring.style.stroke = pct >= 80 ? "var(--green)" : pct >= 50 ? "var(--yellow)" : "var(--red)";
+  document.getElementById("healthPct").textContent = pct + "%";
+
+  const sysHealthy = isFinite(ageMin) ? ageMin < 120 : false;
+  const sh = data.systemHealth || {};
+  const parts = [];
+  parts.push(sysHealthy ? "ライブデータは最新" : "ライブデータが古い可能性");
+  parts.push(sh.eventLogActive ? "イベントログ稼働中" : "イベントログ未検出");
+  parts.push(sh.lastDiscordNotify ? `Discord最終送信 ${sh.lastDiscordNotify}` : "Discord送信記録なし");
+  document.getElementById("summaryText").textContent = parts.join("／");
+}
+
+function card(icon, label, value, state, badgeText) {
+  const badgeClass = state === "ok" ? "badge-ok" : state === "warn" ? "badge-warn" : "badge-unknown";
+  return `<div class="health-card ${state}">
+    <span class="icon">${icon}</span>
+    <div class="hc-body">
+      <div class="label">${esc(label)}</div>
+      <div class="value">${esc(value)}</div>
+      ${badgeText ? `<span class="badge-tag ${badgeClass}">${esc(badgeText)}</span>` : ""}
+    </div>
+  </div>`;
+}
+
+function renderHealthGrid(data, ageMin) {
+  const sh = data.systemHealth || {};
+  const grid = document.getElementById("healthGrid");
+  grid.innerHTML = "";
+
+  const items = [];
+
+  // Discord通知
+  if (sh.lastDiscordNotify) {
+    const notifyAgeMin = (Date.now() - parseLocalDate(sh.lastDiscordNotify)) / 60000;
+    const notifyStale = isFinite(notifyAgeMin) && notifyAgeMin > 120;
+    items.push(card("💬", "Discord通知", `最終送信：${sh.lastDiscordNotify}`,
+      notifyStale ? "warn" : "ok", notifyStale ? "2時間以上送信なし" : "正常"));
+  } else {
+    items.push(card("💬", "Discord通知", "送信記録なし", "warn", "未送信"));
+  }
+
+  // 全社イベントログ
+  items.push(card("📋", "全社イベントログ", sh.eventLogActive ? "稼働中" : "未検出",
+    sh.eventLogActive ? "ok" : "warn", sh.eventLogActive ? "正常" : "要確認"));
+
+  // ライブマップ
+  items.push(card("🗺", "ライブマップ", sh.liveMapActive ? "稼働中（このサーバー）" : "未検出",
+    sh.liveMapActive ? "ok" : "warn", sh.liveMapActive ? "正常" : "要確認"));
+
+  // collectorLastRun / データ鮮度
+  if (sh.collectorLastRun) {
+    items.push(card("🛰", "データ収集（collector）最終実行", sh.collectorLastRun,
+      isFinite(ageMin) && ageMin < 120 ? "ok" : "warn",
+      isFinite(ageMin) ? `${Math.round(ageMin)}分前` : "不明"));
+  } else {
+    items.push(card("🛰", "データ収集（collector）最終実行", "記録なし", "unknown", "未確認"));
+  }
+
+  // 自動更新（常駐化）
+  items.push(card("🔁", "自動更新スケジューラー", "手動実行のみ（30秒間隔の常駐化は社長承認待ち）", "unknown", "未確認"));
+
+  // Webhook設定
+  items.push(card("🪝", "Webhook設定", "本コードベースに未実装（Discord送信はBotトークン方式）", "unknown", "未確認"));
+
+  // 認証（2026-07-05、総合修正監査で修正：実際は（認証モジュール）で実装済み・稼働中なのに
+  // 「未実装」と表示していた古い記述が残っていた）
+  items.push(card("🔐", "認証（ローカルサーバー）", "PBKDF2ハッシュ＋セッションCookieで実装済み（（認証モジュール））。パスワード未設定時のみ無効化される設計", "ok", "実装済み"));
+
+  document.getElementById("healthCount").textContent = items.length;
+  items.forEach(html => grid.appendChild(el(html)));
+}
+
+async function renderPromptGrid() {
+  const grid = document.getElementById("promptGrid");
+  grid.innerHTML = "";
+  try {
+    const res = await fetch("プロンプト索引.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const idx = await res.json();
+    // build_prompt_index.py の出力形は { generatedAt, count, prompts: [...] }
+    const prompts = Array.isArray(idx) ? idx : (idx.prompts || []);
+    const count = Array.isArray(idx) ? prompts.length : (typeof idx.count === "number" ? idx.count : prompts.length);
+    grid.appendChild(el(card("📚", "プロンプト索引", `${count}件登録`, count > 0 ? "ok" : "warn", count > 0 ? "存在・読込可" : "0件")));
+    if (count > 90) {
+      grid.appendChild(el(card("⚠", "件数増加の兆候", `${count}件（90件超）`, "warn", "整理の検討余地あり")));
+    }
+    if (idx.generatedAt) {
+      const genAgeMin = (Date.now() - parseLocalDate(idx.generatedAt)) / 60000;
+      const genStale = isFinite(genAgeMin) && genAgeMin > 120;
+      grid.appendChild(el(card("🕒", "索引の鮮度", `生成日時：${esc(idx.generatedAt)}`, genStale ? "warn" : "ok", genStale ? "2時間以上未更新" : "最新")));
+    } else {
+      grid.appendChild(el(card("🕒", "索引の鮮度", "生成時刻の記録なし", "unknown", "未確認")));
+    }
+  } catch (e) {
+    grid.appendChild(el(card("📚", "プロンプト索引", `読込失敗（${esc(e.message)}）`, "warn", "未確認")));
+  }
+}
+
+async function renderDiscordOps() {
+  const grid = document.getElementById("discordOpsGrid");
+  grid.innerHTML = "";
+  let count = 0;
+  try {
+    const ctrlRes = await fetch("/api/system-control?t=" + Date.now(), { cache: "no-store" });
+    const ctrl = ctrlRes.ok ? await ctrlRes.json() : null;
+    const targets = [
+      ["discord_bot_paused", "Discord Bot"],
+      ["auto_scheduler_paused", "自動実行スケジューラー"],
+      ["instruction_queue_paused", "Discord指示キュー"],
+    ];
+    if (ctrl) {
+      targets.forEach(([key, label]) => {
+        const paused = !!ctrl[key];
+        grid.appendChild(el(card(paused ? "🛑" : "🟢", label, paused ? `停止中（${esc(ctrl.reason || "")}）` : "稼働中", paused ? "warn" : "ok", paused ? "要/resume" : "正常")));
+        count++;
+      });
+    } else {
+      grid.appendChild(el(card("🛑", "緊急停止状態", "取得できませんでした", "unknown", "未確認")));
+      count++;
+    }
+  } catch (e) {
+    grid.appendChild(el(card("🛑", "緊急停止状態", `読込失敗（${esc(e.message)}）`, "warn", "未確認")));
+    count++;
+  }
+
+  try {
+    const insRes = await fetch("/api/instructions?t=" + Date.now(), { cache: "no-store" });
+    const ins = insRes.ok ? await insRes.json() : { instructions: [] };
+    const items = ins.instructions || [];
+    const byStatus = (s) => items.filter(i => i.status === s).length;
+    grid.appendChild(el(card("📥", "承認待ちDiscord指示", `${byStatus("承認待ち")}件`, byStatus("承認待ち") > 0 ? "warn" : "ok", byStatus("承認待ち") > 0 ? "要確認" : "なし")));
+    grid.appendChild(el(card("⏳", "実行待ちDiscord指示", `${byStatus("実行待ち")}件`, "ok", "-")));
+    grid.appendChild(el(card("❌", "失敗したDiscord指示", `${byStatus("失敗")}件`, byStatus("失敗") > 0 ? "warn" : "ok", byStatus("失敗") > 0 ? "要調査" : "なし")));
+    count += 3;
+  } catch (e) {
+    grid.appendChild(el(card("📥", "Discord指示キュー", `読込失敗（${esc(e.message)}）`, "warn", "未確認")));
+    count++;
+  }
+  document.getElementById("discordOpsCount").textContent = count;
+}
+
+function render(data) {
+  document.getElementById("errorBox").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  const ageMin = renderFreshness(data);
+  renderOverallRing(data, ageMin);
+  renderHealthGrid(data, ageMin);
+  renderPromptGrid();
+  renderDiscordOps();
+}
+
+async function load() {
+  try {
+    const res = await fetch("企業道ライブ状態.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    render(await res.json());
+  } catch (e) {
+    document.getElementById("app").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    box.innerHTML = `<strong>データを読み込めませんでした。</strong><br>
+      理由：${e.message}<br><br>
+      よくある原因：<br>
+      ・file:// で直接開いている（ブラウザのCORS制限でJSONを読めません）<br>
+      　→ <code>python （デモサーバー）</code> を実行してから
+      <code>http://127.0.0.1:8765/</code> を開いてください（スマホから見る場合は <code>--lan</code> を追加）<br>
+      ・企業道ライブ状態.json がまだ生成されていない<br>
+      　→ <code>python （デモ用データ生成）</code> を実行してください`;
+  }
+}
+
+load();
+setInterval(load, 30000);
+</script>
+<script src="mascot.js"></script>
+<script src="demo-banner.js"></script>
+</body>
+</html>

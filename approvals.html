@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>承認待ち｜企業道 MISSION CONTROL</title>
+<style>
+  :root {
+    color-scheme: dark;
+    /* ポートフォリオ調テーマ（2026-07-07 社長要望で移植）。緑=正常/赤=異常などの状態色は視認性維持のため据え置き */
+    --bg0: #16140f; --bg1: #1c1913; --bg2: #211d15;
+    --glass: rgba(240,234,220,.028); --glass2: rgba(240,234,220,.045);
+    --border: rgba(240,234,220,.09); --border-strong: rgba(240,234,220,.16);
+    --text: #f0eadc; --muted: #9c937f; --dim: #726b59;
+    --cyan: #8fb0a0; --purple: #ac91cc; --green: #8fb96e; --gold: #d6ab57;
+    --yellow: #dcb257; --orange: #dc9457; --red: #e0705a; --gray: #8a8171;
+    --accent: #8fb0a0; --accent-dim: rgba(143,176,160,.14);
+    --serif: "Times New Roman",Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+  body {
+    background: var(--bg0);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 20% -10%, rgba(143,176,160,.10), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 90% 0%, rgba(172,145,204,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0) 40%, var(--bg0));
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(240,234,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,234,220,.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    animation: gridDrift 60s linear infinite;
+    opacity: .5;
+  }
+  @keyframes gridDrift { from { background-position: 0 0, 0 0; } to { background-position: 84px 84px, 84px 84px; } }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,234,220,.03);
+  }
+
+  /* position:sticky にしない：nav.js のナビ（position:sticky/z-index:100）と
+     同じ top:0 に貼り付き、スクロール後に重なって隠れる不具合があったため。 */
+  header {
+    margin: 10px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .04em; font-weight: 700; }
+  header h1 small { display:block; font-size: 10px; color: var(--muted); font-weight: 400; letter-spacing: .12em; }
+  #freshness { font-size: 11px; color: var(--muted); margin-left: auto; }
+  #freshness.stale { color: var(--red); font-weight: bold; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 10px 30px; position: relative; z-index: 1; }
+  .panel { padding: 16px 18px; margin-bottom: 14px; }
+
+  @media (max-width: 640px) {
+    header { margin: 6px; padding: 10px 14px; gap: 8px; }
+    header h1 { font-size: 14px; }
+    header h1 small { font-size: 9px; }
+    #freshness { font-size: 9px; width: 100%; margin-left: 0; }
+    main { padding: 0 6px 20px; }
+    .panel { padding: 10px 12px; }
+  }
+  .panel h2 { font-size: 12px; margin: 0 0 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; display:flex; align-items:center; gap:6px; }
+  .panel h2 .count { color: var(--text); background: rgba(240,234,220,.06); border-radius: 999px; padding: 1px 8px; font-size: 10px; }
+  .panel .note { font-size: 11px; color: var(--dim); margin: -6px 0 12px; }
+
+  .approval-card { border-left: 3px solid var(--gold); background: rgba(214,171,87,.06); border-radius: 0 10px 10px 0; padding: 13px 15px; margin-bottom: 10px; }
+  .approval-card .ahead { display:flex; align-items:center; gap:8px; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; flex-wrap: wrap; }
+  .approval-card .id-badge { font-size: 10px; color: var(--dim); font-weight: 400; background: rgba(240,234,220,.05); border-radius: 4px; padding: 1px 6px; }
+  .approval-card .content { font-size: 12.5px; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
+  .approval-card .row { font-size: 11.5px; color: var(--muted); margin-top: 4px; display:flex; gap: 6px; flex-wrap: wrap; }
+  .approval-card .row .label { color: var(--dim); flex-shrink:0; }
+  .approval-card .next-action { margin-top: 8px; padding: 8px 10px; background: rgba(143,185,110,.08); border: 1px solid rgba(143,185,110,.25); border-radius: 8px; font-size: 12px; }
+  .approval-card .risk { margin-top: 8px; padding: 8px 10px; background: rgba(224,112,90,.08); border: 1px solid rgba(224,112,90,.25); border-radius: 8px; font-size: 12px; color: var(--red); }
+  .approval-card .meta { font-size: 10.5px; color: var(--dim); margin-top: 8px; }
+
+  .task-approval-card { border-left: 3px solid var(--orange); background: rgba(220,148,87,.06); border-radius: 0 10px 10px 0; padding: 12px 14px; margin-bottom: 8px; font-size: 12.5px; }
+  .task-approval-card .sev-badge { font-size: 9px; font-weight:700; padding: 1px 7px; border-radius:4px; margin-right:6px; background: rgba(220,148,87,.2); color: var(--orange); }
+
+  .dept-hint-card { border-left: 3px solid var(--gray); background: rgba(240,234,220,.03); border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+  .dept-hint-card .num { color: var(--gold); font-weight: 700; }
+
+  .empty-state { opacity:.55; font-size: 12.5px; padding: 10px 4px; }
+  .error-box { background: #2a1414; border: 1px solid var(--red); border-radius: 12px; padding: 16px; margin: 16px; font-size: 13px; }
+  footer { padding: 16px; text-align: center; color: var(--dim); font-size: 11px; position: relative; z-index:1; }
+  a.back-link { color: var(--cyan); text-decoration:none; font-size:11.5px; }
+  .phase2-note { font-size: 10.5px; color: var(--dim); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+  /* ===== 共通：ヘルプ一言／URLコピー ===== */
+  .page-help { font-size: 11.5px; color: var(--muted); flex-basis: 100%; order: 3; }
+  .url-copy-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(240,234,220,.05); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 6px 11px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+    transition: background .15s ease, color .15s ease;
+  }
+  .url-copy-btn:hover { background: rgba(240,234,220,.09); color: var(--text); }
+  .url-copy-btn.copied { background: rgba(143,185,110,.18); border-color: var(--green); color: var(--green); }
+</style>
+<link rel="stylesheet" href="os-theme.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<div id="os-nav"></div>
+
+<header class="glass">
+  <div>
+    <h1>📡 承認待ち<small>APPROVALS・社長の意思決定が必要な案件</small></h1>
+  </div>
+  <span id="freshness">読み込み中...</span>
+  <button type="button" class="url-copy-btn" id="urlCopyBtn">🔗 この画面のURLをコピー</button>
+  <div class="page-help">ここでは社長の承認・判断が必要な案件だけを一覧で確認できます</div>
+</header>
+
+<div id="errorBox" class="error-box" style="display:none"></div>
+
+<main id="app" style="display:none">
+  <div class="panel glass">
+    <h2>📥 イベントログ由来の承認待ち <span class="count" id="eventPendingCount">0</span></h2>
+    <div class="note">00_本部/（イベントログ・デモ） から抽出された構造化データ（最も信頼度が高い一次情報）</div>
+    <div id="eventPendingList"></div>
+  </div>
+
+  <div class="panel glass">
+    <h2>📋 社長タスク一覧の承認系項目 <span class="count" id="taskApprovalCount">0</span></h2>
+    <div class="note">presidentTasks のうち「承認・判断・確認」の文言を含むもの（参考情報。正式な優先度は社長タスクページを参照）</div>
+    <div id="taskApprovalList"></div>
+  </div>
+
+  <div class="panel glass">
+    <h2>🏢 部署からの確認待ち件数 <span class="count" id="deptHintCount">0</span></h2>
+    <div class="note">各部署の needsPresident フィールドに基づく件数のみ（内容の詳細は各部署の進行状況.mdを参照）</div>
+    <div id="deptHintList"></div>
+    <div class="phase2-note">※ ワンクリック承認・Discordへの共有ボタンは今回のビルドでは未実装（Phase 2予定）。このページは確認用のREAD専用ビューです。</div>
+  </div>
+</main>
+
+<footer>
+  企業道ライブ状態.json を30秒ごとに自動更新。データ元：<code>（デモ用データ生成）</code>　<a class="back-link" href="index.html">← Mission Controlへ戻る</a>
+</footer>
+
+<script src="nav.js" data-active="approvals"></script>
+<script src="command-palette.js"></script>
+<script>
+const REFRESH_MS = 30000;
+
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+function esc(s) { return (s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])); }
+
+function wireUrlCopyBtn() {
+  const btn = document.getElementById("urlCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(window.location.href); } catch (e) {}
+    const orig = btn.textContent;
+    btn.textContent = "✓ コピーしました";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+  });
+}
+wireUrlCopyBtn();
+
+function parseLocalDate(s) {
+  const m = s && s.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+  if (!m) return NaN;
+  return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5]).getTime();
+}
+
+// 「放置すると危険」文言は実データのテキストに緊急性・リスクを示す語がある場合のみ表示する（創作しない）
+function inferRisk(text) {
+  if (!text) return null;
+  if (/放置|止まる|滞留|遅延|リスク/.test(text)) {
+    return "元データに滞留・遅延・リスクを示す記述があります（詳細は本文参照）";
+  }
+  return null;
+}
+
+function renderEventPending(data) {
+  const wrap = document.getElementById("eventPendingList");
+  wrap.innerHTML = "";
+  const items = data.eventLogPendingPresident || [];
+  document.getElementById("eventPendingCount").textContent = items.length;
+  if (!items.length) {
+    wrap.appendChild(el(`<div class="empty-state">現在、イベントログ由来の承認待ちはありません</div>`));
+    return;
+  }
+  items.forEach(it => {
+    const risk = inferRisk(it.title + " " + (it.nextAction||""));
+    wrap.appendChild(el(`
+      <div class="approval-card">
+        <div class="ahead">${esc(it.title||"（タイトルなし）")} <span class="id-badge">${esc(it.eventId||"")}</span></div>
+        ${it.nextAction ? `<div class="next-action">👉 推奨アクション：${esc(it.nextAction)}</div>` : ""}
+        ${risk ? `<div class="risk">⚠ ${esc(risk)}</div>` : ""}
+        <div class="meta">作成：${esc(it.createdAt||"-")}</div>
+      </div>`));
+  });
+}
+
+function renderTaskApprovals(data) {
+  const wrap = document.getElementById("taskApprovalList");
+  wrap.innerHTML = "";
+  const tasks = (data.presidentTasks || []).filter(t => /承認|判断|決定|確認/.test(t.title||""));
+  document.getElementById("taskApprovalCount").textContent = tasks.length;
+  if (!tasks.length) {
+    wrap.appendChild(el(`<div class="empty-state">承認・判断系の社長タスクは現在ありません</div>`));
+    return;
+  }
+  tasks.forEach(t => {
+    wrap.appendChild(el(`
+      <div class="task-approval-card">
+        <span class="sev-badge">${esc(t.priority)}</span>${esc(t.title)}
+        <div class="row"><span class="label">期限：</span>${esc(t.deadline||"-")}　<span class="label">状態：</span>${esc(t.status||"-")}</div>
+      </div>`));
+  });
+}
+
+function renderDeptHints(data) {
+  const wrap = document.getElementById("deptHintList");
+  wrap.innerHTML = "";
+  const depts = (data.departments||[]).filter(d => d.needsPresident > 0);
+  document.getElementById("deptHintCount").textContent = depts.length;
+  if (!depts.length) {
+    wrap.appendChild(el(`<div class="empty-state">現在、部署からの確認待ちはありません</div>`));
+    return;
+  }
+  depts.sort((a,b)=>(b.needsPresident||0)-(a.needsPresident||0)).forEach(d => {
+    wrap.appendChild(el(`
+      <div class="dept-hint-card">
+        <span class="num">${d.needsPresident}件</span>　${esc(d.id)} ${esc(d.name)}（${esc(d.ai||"")}）<br>
+        <span style="color:var(--dim)">${esc(d.currentTask||"")}</span>
+      </div>`));
+  });
+}
+
+function render(data) {
+  document.getElementById("errorBox").style.display = "none";
+  document.getElementById("app").style.display = "block";
+
+  const fresh = document.getElementById("freshness");
+  fresh.textContent = "最終更新：" + data.lastUpdated;
+  fresh.className = "";
+  const ageMin = (Date.now() - parseLocalDate(data.lastUpdated)) / 60000;
+  if (isFinite(ageMin) && ageMin > 120) {
+    fresh.classList.add("stale");
+    fresh.textContent += `（⚠️${Math.round(ageMin/60)}時間未更新）`;
+  }
+
+  renderEventPending(data);
+  renderTaskApprovals(data);
+  renderDeptHints(data);
+}
+
+async function load() {
+  try {
+    const res = await fetch("企業道ライブ状態.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    render(await res.json());
+  } catch (e) {
+    document.getElementById("app").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    box.innerHTML = `<strong>データを読み込めませんでした。</strong><br>
+      理由：${e.message}<br><br>
+      よくある原因：<br>
+      ・file:// で直接開いている（ブラウザのCORS制限でJSONを読めません）<br>
+      　→ <code>python （デモサーバー）</code> を実行してから
+      <code>http://127.0.0.1:8765/</code> を開いてください（スマホから見る場合は <code>--lan</code> を追加）<br>
+      ・企業道ライブ状態.json がまだ生成されていない<br>
+      　→ <code>python （デモ用データ生成）</code> を実行してください`;
+  }
+}
+
+load();
+setInterval(load, REFRESH_MS);
+</script>
+<script src="mascot.js"></script>
+<script src="demo-banner.js"></script>
+</body>
+</html>

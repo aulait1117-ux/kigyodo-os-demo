@@ -1,0 +1,1944 @@
+{
+  "lastUpdated": "2026-07-16 04:10",
+  "generatedBy": "（デモ用ダミーデータ・build.py が生成）",
+  "dataFreshnessNote": "このデータはすべて架空です。実在の会社・数値ではありません。",
+  "overallStatus": "注意",
+  "departments": [
+    {
+      "id": "00",
+      "name": "本部",
+      "ai": "🧴 統括AI",
+      "status": "稼働中",
+      "currentTask": "各部署の進捗を集約し、今日の重点3件を選定中",
+      "inProgress": 2,
+      "completed": 14,
+      "unverified": 1,
+      "needsPresident": 0,
+      "presidentItems": [],
+      "completedItems": [
+        "本部の週次タスクを完了（サンプル14件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "各部署の進捗を集約し、今日の重点3件を選定中"
+      ],
+      "unverifiedItems": [
+        "公開前の最終チェック（ダミー）"
+      ],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": true,
+      "lastUpdated": "2026-07-16",
+      "sourceFile": "00_本部/進行状況.md",
+      "load": "低"
+    },
+    {
+      "id": "01",
+      "name": "経営企画部",
+      "ai": "🦍 企画AI",
+      "status": "稼働中",
+      "currentTask": "第2四半期のロードマップ草案を作成中",
+      "inProgress": 3,
+      "completed": 9,
+      "unverified": 0,
+      "needsPresident": 1,
+      "presidentItems": [
+        "新プランの価格を承認してほしい（¥1,480 → ¥1,980）"
+      ],
+      "completedItems": [
+        "経営企画部の週次タスクを完了（サンプル9件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "第2四半期のロードマップ草案を作成中"
+      ],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": false,
+      "lastUpdated": "2026-07-15",
+      "sourceFile": "01_経営企画部/進行状況.md",
+      "load": "中"
+    },
+    {
+      "id": "02",
+      "name": "開発部",
+      "ai": "😈 開発AI",
+      "status": "稼働中",
+      "currentTask": "『月見ノート』v2.3 のタグ機能を実装中",
+      "inProgress": 5,
+      "completed": 22,
+      "unverified": 2,
+      "needsPresident": 1,
+      "presidentItems": [
+        "新プランの価格を承認してほしい（¥1,480 → ¥1,980）"
+      ],
+      "completedItems": [
+        "開発部の週次タスクを完了（サンプル22件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "『月見ノート』v2.3 のタグ機能を実装中"
+      ],
+      "unverifiedItems": [
+        "公開前の最終チェック（ダミー）"
+      ],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "レビュー中",
+      "learningShared": true,
+      "lastUpdated": "2026-07-14",
+      "sourceFile": "02_開発部/進行状況.md",
+      "load": "高"
+    },
+    {
+      "id": "03",
+      "name": "マーケティング部",
+      "ai": "🍡 販促AI",
+      "status": "稼働中",
+      "currentTask": "SNS投稿カレンダーを更新し、来週分を予約投稿",
+      "inProgress": 2,
+      "completed": 17,
+      "unverified": 1,
+      "needsPresident": 0,
+      "presidentItems": [],
+      "completedItems": [
+        "マーケティング部の週次タスクを完了（サンプル17件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "SNS投稿カレンダーを更新し、来週分を予約投稿"
+      ],
+      "unverifiedItems": [
+        "公開前の最終チェック（ダミー）"
+      ],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": false,
+      "lastUpdated": "2026-07-13",
+      "sourceFile": "03_マーケティング部/進行状況.md",
+      "load": "中"
+    },
+    {
+      "id": "04",
+      "name": "営業部",
+      "ai": "🍬 営業AI",
+      "status": "稼働中",
+      "currentTask": "問い合わせ5件へ返信、うち2件を商談化",
+      "inProgress": 4,
+      "completed": 12,
+      "unverified": 0,
+      "needsPresident": 1,
+      "presidentItems": [
+        "新プランの価格を承認してほしい（¥1,480 → ¥1,980）"
+      ],
+      "completedItems": [
+        "営業部の週次タスクを完了（サンプル12件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "問い合わせ5件へ返信、うち2件を商談化"
+      ],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": true,
+      "lastUpdated": "2026-07-12",
+      "sourceFile": "04_営業部/進行状況.md",
+      "load": "中"
+    },
+    {
+      "id": "05",
+      "name": "カスタマー部",
+      "ai": "🌸 CS AI",
+      "status": "稼働中",
+      "currentTask": "サポート問い合わせ8件を対応、FAQ 2件を追記",
+      "inProgress": 1,
+      "completed": 20,
+      "unverified": 0,
+      "needsPresident": 0,
+      "presidentItems": [],
+      "completedItems": [
+        "カスタマー部の週次タスクを完了（サンプル20件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "サポート問い合わせ8件を対応、FAQ 2件を追記"
+      ],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": false,
+      "lastUpdated": "2026-07-11",
+      "sourceFile": "05_カスタマー部/進行状況.md",
+      "load": "低"
+    },
+    {
+      "id": "06",
+      "name": "財務部",
+      "ai": "😎 財務AI",
+      "status": "待機中",
+      "currentTask": "コストの集計・請求書の突合を確認",
+      "inProgress": 1,
+      "completed": 7,
+      "unverified": 0,
+      "needsPresident": 0,
+      "presidentItems": [],
+      "completedItems": [
+        "財務部の週次タスクを完了（サンプル7件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "コストの集計・請求書の突合を確認"
+      ],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": true,
+      "lastUpdated": "2026-07-10",
+      "sourceFile": "06_財務部/進行状況.md",
+      "load": "低"
+    },
+    {
+      "id": "07",
+      "name": "リサーチ部",
+      "ai": "🦆 調査AI",
+      "status": "稼働中",
+      "currentTask": "競合3社の新機能を比較調査、要点をまとめ中",
+      "inProgress": 2,
+      "completed": 11,
+      "unverified": 1,
+      "needsPresident": 0,
+      "presidentItems": [],
+      "completedItems": [
+        "リサーチ部の週次タスクを完了（サンプル11件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "競合3社の新機能を比較調査、要点をまとめ中"
+      ],
+      "unverifiedItems": [
+        "公開前の最終チェック（ダミー）"
+      ],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": false,
+      "lastUpdated": "2026-07-09",
+      "sourceFile": "07_リサーチ部/進行状況.md",
+      "load": "中"
+    },
+    {
+      "id": "08",
+      "name": "品質管理部",
+      "ai": "🕵 品質AI",
+      "status": "稼働中",
+      "currentTask": "『灯台サポート』公開前レビューを実施中",
+      "inProgress": 1,
+      "completed": 15,
+      "unverified": 0,
+      "needsPresident": 1,
+      "presidentItems": [
+        "新プランの価格を承認してほしい（¥1,480 → ¥1,980）"
+      ],
+      "completedItems": [
+        "品質管理部の週次タスクを完了（サンプル15件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "『灯台サポート』公開前レビューを実施中"
+      ],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "確認済み",
+      "learningShared": true,
+      "lastUpdated": "2026-07-08",
+      "sourceFile": "08_品質管理部/進行状況.md",
+      "load": "中"
+    },
+    {
+      "id": "10",
+      "name": "AI秘書",
+      "ai": "👓 秘書AI",
+      "status": "稼働中",
+      "currentTask": "各部署の報告を集約し朝会ブリーフィングを作成",
+      "inProgress": 0,
+      "completed": 6,
+      "unverified": 0,
+      "needsPresident": 0,
+      "presidentItems": [],
+      "completedItems": [
+        "AI秘書の週次タスクを完了（サンプル6件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": false,
+      "lastUpdated": "2026-07-07",
+      "sourceFile": "10_AI秘書/進行状況.md",
+      "load": "低"
+    },
+    {
+      "id": "11",
+      "name": "顧問室",
+      "ai": "🎯 顧問AI（4名）",
+      "status": "待機中",
+      "currentTask": "新価格プランのリスクレビュー待ち",
+      "inProgress": 1,
+      "completed": 4,
+      "unverified": 0,
+      "needsPresident": 1,
+      "presidentItems": [
+        "新プランの価格を承認してほしい（¥1,480 → ¥1,980）"
+      ],
+      "completedItems": [
+        "顧問室の週次タスクを完了（サンプル4件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "新価格プランのリスクレビュー待ち"
+      ],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": true,
+      "lastUpdated": "2026-07-06",
+      "sourceFile": "11_顧問室/進行状況.md",
+      "load": "低"
+    },
+    {
+      "id": "12",
+      "name": "AI学習部",
+      "ai": "🔔 学習AI",
+      "status": "稼働中",
+      "currentTask": "今週の学び6件を分類し、2件を全社ルール化",
+      "inProgress": 1,
+      "completed": 8,
+      "unverified": 0,
+      "needsPresident": 0,
+      "presidentItems": [],
+      "completedItems": [
+        "AI学習部の週次タスクを完了（サンプル8件）",
+        "ドキュメントの更新"
+      ],
+      "inProgressItems": [
+        "今週の学び6件を分類し、2件を全社ルール化"
+      ],
+      "unverifiedItems": [],
+      "hasUnresolvedRedNote": false,
+      "qualityStatus": "対象外",
+      "learningShared": false,
+      "lastUpdated": "2026-07-05",
+      "sourceFile": "12_AI学習部/進行状況.md",
+      "load": "低"
+    }
+  ],
+  "presidentTasks": [
+    {
+      "title": "『月見ノート』新ランディングページの公開可否を確認",
+      "priority": "S",
+      "deadline": "5/10",
+      "status": "社長確認待ち"
+    },
+    {
+      "title": "月額プランの価格改定（¥1,480→¥1,980）を承認",
+      "priority": "A",
+      "deadline": "5/12",
+      "status": "社長判断待ち"
+    },
+    {
+      "title": "外部連携ツールの年間契約を更新するか判断",
+      "priority": "B",
+      "deadline": "5/20",
+      "status": "社長判断待ち"
+    }
+  ],
+  "alerts": [
+    {
+      "level": "A",
+      "message": "『灯台サポート』の応答遅延がしきい値を超えた時間帯あり（ダミー）",
+      "department": "開発部"
+    },
+    {
+      "level": "A",
+      "message": "問い合わせ返信のSLA（24時間）を1件超過（ダミー）",
+      "department": "カスタマー部"
+    },
+    {
+      "level": "B",
+      "message": "SNSのエンゲージメントが前週比で低下傾向（ダミー）",
+      "department": "マーケティング部"
+    },
+    {
+      "level": "B",
+      "message": "月次コストが予算の85%に到達（ダミー）",
+      "department": "財務部"
+    },
+    {
+      "level": "B",
+      "message": "競合A社が類似機能をリリース、影響を調査中（ダミー）",
+      "department": "リサーチ部"
+    }
+  ],
+  "bottlenecks": [
+    {
+      "department": "経営企画部",
+      "type": "社長承認待ち",
+      "description": "新価格プランの承認が3日滞留中（ダミー）",
+      "severity": "A"
+    },
+    {
+      "department": "開発部",
+      "type": "レビュー待ち",
+      "description": "公開前レビューが1件、品質管理部で待機（ダミー）",
+      "severity": "B"
+    }
+  ],
+  "riskForecast": [
+    {
+      "horizon": "3日後",
+      "severity": "B",
+      "message": "承認待ちが続くと公開スケジュールが後ろ倒しになる可能性（ダミー）",
+      "basis": "各部署の承認待ち集計"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "09:10",
+      "source": "AI秘書",
+      "event": "朝会ブリーフィングを作成・配信（ダミー）"
+    },
+    {
+      "time": "08:45",
+      "source": "開発部",
+      "event": "『月見ノート』v2.3 のタグ機能をコミット（ダミー）"
+    },
+    {
+      "time": "08:30",
+      "source": "品質管理部",
+      "event": "『灯台サポート』公開前レビューを開始（ダミー）"
+    },
+    {
+      "time": "08:05",
+      "source": "マーケティング部",
+      "event": "来週分のSNS投稿を予約（ダミー）"
+    },
+    {
+      "time": "07:50",
+      "source": "カスタマー部",
+      "event": "サポート問い合わせ8件に返信（ダミー）"
+    },
+    {
+      "time": "07:30",
+      "source": "営業部",
+      "event": "商談2件を新規作成（ダミー）"
+    }
+  ],
+  "revenueRelated": [
+    "MRR: ¥312,000",
+    "有料ユーザー: 24名",
+    "解約率: 2.1%",
+    "客単価: ¥13,000"
+  ],
+  "revenueSummary": {
+    "currency": "JPY",
+    "mrr": 312000,
+    "paidUsers": 24,
+    "lastVerified": "2026-07-15",
+    "verifiedBy": "（デモ用ダミー集計）",
+    "source": "架空データ",
+    "detailFiles": [
+      {
+        "label": "契約状況の一覧（ダミー）",
+        "path": "dummy/契約状況.md"
+      },
+      {
+        "label": "コスト一覧（ダミー）",
+        "path": "dummy/コスト.md"
+      }
+    ]
+  },
+  "qualityHighlights": [
+    {
+      "date": "2026-07-15",
+      "dept": "02_開発部",
+      "target": "『月見ノート』タグ機能 — レビュー中（ダミー）",
+      "verdict": "実施済みだが未確認。"
+    },
+    {
+      "date": "2026-07-14",
+      "dept": "08_品質管理部",
+      "target": "『灯台サポート』応答テンプレの確認 — 完了（ダミー）",
+      "verdict": "完了"
+    },
+    {
+      "date": "2026-07-13",
+      "dept": "03_マーケティング部",
+      "target": "SNS投稿の炎上リスク確認 — 完了（ダミー）",
+      "verdict": "完了"
+    }
+  ],
+  "learningHighlights": [],
+  "eventLogPendingPresident": [
+    {
+      "eventId": "EV-DEMO-001",
+      "title": "新価格プランの告知タイミング（ダミー）",
+      "createdAt": "2026-07-13T04:10:10",
+      "nextAction": "社長の指示があるまで告知しない。待機のみ（ダミー）"
+    }
+  ],
+  "eventLogIncidents": [],
+  "systemHealth": {
+    "lastDiscordNotify": "2026-07-16 04:07",
+    "eventLogActive": true,
+    "liveMapActive": true,
+    "collectorLastRun": "2026-07-16 04:10"
+  },
+  "mvpDepartment": {
+    "id": "02",
+    "name": "開発部",
+    "ai": "😈 開発AI",
+    "delta": 3,
+    "completedTotal": 22
+  },
+  "utilization": {
+    "runningCount": 9,
+    "engagedCount": 9,
+    "lineEngagedCount": 9,
+    "lineTotal": 12,
+    "rate": 75,
+    "totalDepts": 12
+  },
+  "alertCounts": {
+    "emergency": 2,
+    "caution": 3,
+    "total": 5
+  },
+  "factualBriefing": {
+    "text": "（デモ用ダミー）本日は12部署中9部署が稼働。緊急2件・注意3件。社長確認待ち3件。すべて架空データです。",
+    "generatedAt": "2026-07-16 04:10",
+    "source": "factual",
+    "note": "これはデモです。実データではありません。"
+  },
+  "history": [
+    {
+      "t": "2026-07-08 17:04",
+      "healthPct": 72,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-08 17:58",
+      "healthPct": 74,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-08 18:52",
+      "healthPct": 77,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-08 19:46",
+      "healthPct": 80,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-08 20:40",
+      "healthPct": 82,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-08 21:34",
+      "healthPct": 84,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-08 22:28",
+      "healthPct": 85,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-08 23:22",
+      "healthPct": 86,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-09 00:16",
+      "healthPct": 86,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-09 01:10",
+      "healthPct": 86,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-09 02:04",
+      "healthPct": 85,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-09 02:58",
+      "healthPct": 84,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-09 03:52",
+      "healthPct": 83,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-09 04:46",
+      "healthPct": 82,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-09 05:40",
+      "healthPct": 81,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-09 06:34",
+      "healthPct": 80,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-09 07:28",
+      "healthPct": 80,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-09 08:22",
+      "healthPct": 80,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-09 09:16",
+      "healthPct": 80,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-09 10:10",
+      "healthPct": 80,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 11:04",
+      "healthPct": 80,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 11:58",
+      "healthPct": 81,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 12:52",
+      "healthPct": 82,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 13:46",
+      "healthPct": 83,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 14:40",
+      "healthPct": 84,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 15:34",
+      "healthPct": 85,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 16:28",
+      "healthPct": 85,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 17:22",
+      "healthPct": 85,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 18:16",
+      "healthPct": 85,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-09 19:10",
+      "healthPct": 84,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-09 20:04",
+      "healthPct": 83,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-09 20:58",
+      "healthPct": 81,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-09 21:52",
+      "healthPct": 79,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-09 22:46",
+      "healthPct": 76,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-09 23:40",
+      "healthPct": 74,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-10 00:34",
+      "healthPct": 71,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 01:28",
+      "healthPct": 68,
+      "alerts": 5,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 02:22",
+      "healthPct": 65,
+      "alerts": 6,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 03:16",
+      "healthPct": 63,
+      "alerts": 6,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 04:10",
+      "healthPct": 61,
+      "alerts": 7,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 05:04",
+      "healthPct": 59,
+      "alerts": 7,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 05:58",
+      "healthPct": 58,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 06:52",
+      "healthPct": 57,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 07:46",
+      "healthPct": 57,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 08:40",
+      "healthPct": 57,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-10 09:34",
+      "healthPct": 58,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-10 10:28",
+      "healthPct": 59,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-10 11:22",
+      "healthPct": 60,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-10 12:16",
+      "healthPct": 61,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-10 13:10",
+      "healthPct": 62,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-10 14:04",
+      "healthPct": 63,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 14:58",
+      "healthPct": 63,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 15:52",
+      "healthPct": 63,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 16:46",
+      "healthPct": 63,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 17:40",
+      "healthPct": 63,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 18:34",
+      "healthPct": 63,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 19:28",
+      "healthPct": 62,
+      "alerts": 7,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 20:22",
+      "healthPct": 61,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 21:16",
+      "healthPct": 60,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 22:10",
+      "healthPct": 59,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 23:04",
+      "healthPct": 58,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-10 23:58",
+      "healthPct": 58,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-11 00:52",
+      "healthPct": 58,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-11 01:46",
+      "healthPct": 58,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-11 02:40",
+      "healthPct": 59,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-11 03:34",
+      "healthPct": 61,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-11 04:28",
+      "healthPct": 63,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 05:22",
+      "healthPct": 65,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 06:16",
+      "healthPct": 67,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 07:10",
+      "healthPct": 70,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 08:04",
+      "healthPct": 73,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 08:58",
+      "healthPct": 76,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 09:52",
+      "healthPct": 79,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 10:46",
+      "healthPct": 81,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 11:40",
+      "healthPct": 83,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 12:34",
+      "healthPct": 85,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-11 13:28",
+      "healthPct": 86,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-11 14:22",
+      "healthPct": 86,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-11 15:16",
+      "healthPct": 86,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-11 16:10",
+      "healthPct": 86,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-11 17:04",
+      "healthPct": 85,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-11 17:58",
+      "healthPct": 84,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-11 18:52",
+      "healthPct": 83,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-11 19:46",
+      "healthPct": 82,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-11 20:40",
+      "healthPct": 81,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-11 21:34",
+      "healthPct": 80,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-11 22:28",
+      "healthPct": 80,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-11 23:22",
+      "healthPct": 79,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-12 00:16",
+      "healthPct": 79,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-12 01:10",
+      "healthPct": 80,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-12 02:04",
+      "healthPct": 80,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-12 02:58",
+      "healthPct": 81,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-12 03:52",
+      "healthPct": 82,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-12 04:46",
+      "healthPct": 83,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-12 05:40",
+      "healthPct": 84,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-12 06:34",
+      "healthPct": 85,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-12 07:28",
+      "healthPct": 85,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-12 08:22",
+      "healthPct": 85,
+      "alerts": 9,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 09:16",
+      "healthPct": 84,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 10:10",
+      "healthPct": 83,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 11:04",
+      "healthPct": 82,
+      "alerts": 7,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 11:58",
+      "healthPct": 80,
+      "alerts": 7,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 12:52",
+      "healthPct": 78,
+      "alerts": 6,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 13:46",
+      "healthPct": 75,
+      "alerts": 5,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 14:40",
+      "healthPct": 72,
+      "alerts": 5,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 15:34",
+      "healthPct": 69,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 16:28",
+      "healthPct": 66,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 17:22",
+      "healthPct": 64,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-12 18:16",
+      "healthPct": 61,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-12 19:10",
+      "healthPct": 59,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-12 20:04",
+      "healthPct": 58,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-12 20:58",
+      "healthPct": 57,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-12 21:52",
+      "healthPct": 56,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-12 22:46",
+      "healthPct": 56,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-12 23:40",
+      "healthPct": 57,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 00:34",
+      "healthPct": 58,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 01:28",
+      "healthPct": 59,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 02:22",
+      "healthPct": 60,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 03:16",
+      "healthPct": 61,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 04:10",
+      "healthPct": 62,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 05:04",
+      "healthPct": 63,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 05:58",
+      "healthPct": 63,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 06:52",
+      "healthPct": 64,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 07:46",
+      "healthPct": 64,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-13 08:40",
+      "healthPct": 63,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-13 09:34",
+      "healthPct": 63,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-13 10:28",
+      "healthPct": 62,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-13 11:22",
+      "healthPct": 61,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-13 12:16",
+      "healthPct": 60,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-13 13:10",
+      "healthPct": 59,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 14:04",
+      "healthPct": 59,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 14:58",
+      "healthPct": 58,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 15:52",
+      "healthPct": 59,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 16:46",
+      "healthPct": 59,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 17:40",
+      "healthPct": 60,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 18:34",
+      "healthPct": 62,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 19:28",
+      "healthPct": 64,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 20:22",
+      "healthPct": 66,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 21:16",
+      "healthPct": 69,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-13 22:10",
+      "healthPct": 72,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-13 23:04",
+      "healthPct": 75,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-13 23:58",
+      "healthPct": 77,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-14 00:52",
+      "healthPct": 80,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-14 01:46",
+      "healthPct": 82,
+      "alerts": 8,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-14 02:40",
+      "healthPct": 84,
+      "alerts": 7,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 03:34",
+      "healthPct": 86,
+      "alerts": 7,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 04:28",
+      "healthPct": 86,
+      "alerts": 6,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 05:22",
+      "healthPct": 87,
+      "alerts": 5,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 06:16",
+      "healthPct": 87,
+      "alerts": 5,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 07:10",
+      "healthPct": 86,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 08:04",
+      "healthPct": 86,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 08:58",
+      "healthPct": 85,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 09:52",
+      "healthPct": 83,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 10:46",
+      "healthPct": 82,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 11:40",
+      "healthPct": 81,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-14 12:34",
+      "healthPct": 80,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-14 13:28",
+      "healthPct": 80,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-14 14:22",
+      "healthPct": 79,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-14 15:16",
+      "healthPct": 79,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-14 16:10",
+      "healthPct": 80,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-14 17:04",
+      "healthPct": 80,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-14 17:58",
+      "healthPct": 81,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-14 18:52",
+      "healthPct": 82,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-14 19:46",
+      "healthPct": 83,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-14 20:40",
+      "healthPct": 84,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-14 21:34",
+      "healthPct": 84,
+      "alerts": 3,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-14 22:28",
+      "healthPct": 84,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-14 23:22",
+      "healthPct": 84,
+      "alerts": 4,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-15 00:16",
+      "healthPct": 83,
+      "alerts": 5,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-15 01:10",
+      "healthPct": 82,
+      "alerts": 6,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-15 02:04",
+      "healthPct": 81,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-15 02:58",
+      "healthPct": 78,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-15 03:52",
+      "healthPct": 76,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-15 04:46",
+      "healthPct": 73,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-15 05:40",
+      "healthPct": 71,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-15 06:34",
+      "healthPct": 68,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-15 07:28",
+      "healthPct": 65,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 08:22",
+      "healthPct": 62,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 09:16",
+      "healthPct": 60,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 10:10",
+      "healthPct": 58,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 11:04",
+      "healthPct": 57,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 11:58",
+      "healthPct": 56,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 12:52",
+      "healthPct": 56,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 13:46",
+      "healthPct": 56,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 14:40",
+      "healthPct": 57,
+      "alerts": 9,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 15:34",
+      "healthPct": 57,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 1
+    },
+    {
+      "t": "2026-07-15 16:28",
+      "healthPct": 58,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-15 17:22",
+      "healthPct": 60,
+      "alerts": 8,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-15 18:16",
+      "healthPct": 61,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 2
+    },
+    {
+      "t": "2026-07-15 19:10",
+      "healthPct": 62,
+      "alerts": 7,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-15 20:04",
+      "healthPct": 63,
+      "alerts": 6,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-15 20:58",
+      "healthPct": 63,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 3
+    },
+    {
+      "t": "2026-07-15 21:52",
+      "healthPct": 64,
+      "alerts": 5,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-15 22:46",
+      "healthPct": 64,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-15 23:40",
+      "healthPct": 63,
+      "alerts": 4,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-16 00:34",
+      "healthPct": 63,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-16 01:28",
+      "healthPct": 62,
+      "alerts": 3,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-16 02:22",
+      "healthPct": 61,
+      "alerts": 2,
+      "bottlenecksS": 1,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-16 03:16",
+      "healthPct": 60,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    },
+    {
+      "t": "2026-07-16 04:10",
+      "healthPct": 60,
+      "alerts": 2,
+      "bottlenecksS": 0,
+      "needsPresident": 4
+    }
+  ],
+  "aiBriefing": {
+    "text": "おはようございます。本日のデモ環境では、開発部が最も稼働しており、新機能の公開準備が進んでいます。これはすべて架空のダミーデータです。",
+    "generatedAt": "2026-07-16 04:10",
+    "model": "demo-dummy",
+    "stale": false
+  },
+  "audit": {
+    "generatedAt": "2026-07-16 04:10",
+    "criticalCount": 0,
+    "warnCount": 0,
+    "trustworthy": true,
+    "findings": [
+      {
+        "level": "INFO",
+        "code": "demo_mode",
+        "message": "これはデモ環境です。表示データはすべて架空です。"
+      }
+    ]
+  }
+}

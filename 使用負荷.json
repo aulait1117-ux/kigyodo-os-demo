@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-07-16 04:10",
+  "windowHours": 24,
+  "sessionCount": 8,
+  "totalSessionsOnDisk": 42,
+  "turnCount": 640,
+  "totalWeightTokens": 128000000,
+  "subagentHeavyPct": 6.2,
+  "longSessionPct": 18.0,
+  "highContextPct": 55.0,
+  "highParallelPct": 0.0,
+  "sessionModeAdvice": {
+    "sessionIdShort": "demo0001",
+    "sessionTitle": "デモ用セッション（ダミー）",
+    "sessionTitleConfirmed": true,
+    "lastActivity": "2026-07-16 04:10",
+    "isOngoing": false,
+    "durationHours": 1.2,
+    "tips": [
+      {
+        "signal": "サブエージェント呼び出し 2回（ダミー）",
+        "advice": "これはデモ表示です。実際の使用状況ではありません。"
+      }
+    ]
+  },
+  "thresholds": {
+    "subagentHeavyCalls": 3,
+    "longSessionHours": 8,
+    "highContextTokens": 150000,
+    "parallelSessions": 4
+  },
+  "note": "これはデモ用のダミー値です。実際の利用状況ではありません。"
+}

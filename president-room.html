@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社長ルーム｜企業道 MISSION CONTROL</title>
+<style>
+  :root{ color-scheme:dark;
+    --bg0:#16140f; --bg1:#1c1913; --bg2:#211d15; --glass:#201c15; --glass2:#26221a;
+    --border:rgba(240,234,220,.15); --border-strong:rgba(240,234,220,.30);
+    --text:#f0eadc; --muted:#9c937f; --dim:#726b59;
+    --green:#8fb96e; --gold:#d6ab57; --yellow:#dcb257; --red:#e0705a; --cyan:#7ea9c4; --purple:#ac91cc; --gray:#8a8171;
+    --accent:#8fb0a0; --serif:"Cormorant","Times New Roman",Georgia,serif;
+    --serif-jp:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,sans-serif; --radius:3px; }
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
+  body{ background:var(--bg0); color:var(--text); font-family:var(--sans); font-size:14.5px; line-height:1.7; -webkit-font-smoothing:antialiased; position:relative; }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 24px 60px; position:relative; z-index:1; }
+  .page-head{ padding:26px 0 14px; }
+  .page-head h1{ font-family:var(--serif-jp); font-weight:600; font-size:26px; margin:0; letter-spacing:.06em; }
+  .page-help{ font-size:12px; color:var(--muted); margin-top:6px; }
+  .hero{ display:flex; align-items:center; gap:22px; padding:22px 24px; background:var(--glass2); border:1px solid var(--border); border-top:3px solid var(--gold); border-radius:var(--radius); margin-bottom:20px; }
+  .hero .lv{ font-family:var(--serif); font-size:56px; font-weight:600; line-height:1; color:var(--gold); }
+  .hero .lvcap{ font-family:var(--sans); text-transform:uppercase; letter-spacing:.18em; font-size:10px; color:var(--muted); }
+  .hero .title{ font-family:var(--serif-jp); font-size:22px; font-weight:600; }
+  .hero .streak{ margin-left:auto; text-align:right; }
+  .hero .streak b{ font-family:var(--serif); font-size:30px; color:var(--accent); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-bottom:22px; }
+  .stat{ background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); padding:14px 15px; }
+  .stat b{ display:block; font-family:var(--serif); font-size:28px; font-weight:600; }
+  .stat span{ font-size:11px; color:var(--muted); }
+  h2.sec{ font-family:var(--serif-jp); font-weight:600; font-size:17px; margin:24px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border-strong); }
+  .titles{ display:flex; flex-direction:column; gap:8px; }
+  .trow{ display:flex; align-items:center; gap:10px; padding:9px 12px; background:var(--glass); border:1px solid var(--border); border-radius:var(--radius); font-size:13px; }
+  .trow .lvtag{ font-family:var(--serif); font-size:15px; color:var(--gold); width:52px; }
+  .trow.done{ border-color:rgba(214,171,87,.4); }
+  .trow.done::after{ content:"達成"; margin-left:auto; font-size:10px; color:var(--gold); letter-spacing:.1em; }
+  .trow.locked{ opacity:.5; }
+  .today{ background:var(--glass2); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:var(--radius); padding:14px 16px; font-size:14px; }
+  .today .sub{ font-size:11px; color:var(--muted); margin-top:6px; }
+  .actions{ display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  .btn{ font:inherit; color:var(--text); background:var(--glass); border:1px solid var(--border-strong); border-radius:var(--radius); padding:9px 16px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn:hover{ background:rgba(240,234,220,.07); }
+  .note{ font-size:11px; color:var(--dim); margin-top:18px; }
+</style>
+<link rel="stylesheet" href="os-theme.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+<div id="os-nav"></div>
+<div class="wrap">
+  <div class="page-head">
+    <h1>🏆 社長ルーム</h1>
+    <div class="page-help">企業道OSを使うほど、社長のレベルと称号が育ちます。（現時点はローカル記録＝ダミー可。実データ接続を想定した設計）</div>
+  </div>
+
+  <div class="hero">
+    <div><div class="lvcap">Boss Level</div><div class="lv" id="lv">1</div></div>
+    <div><div class="lvcap">称号</div><div class="title" id="title">AI社長見習い</div></div>
+    <div class="streak"><div class="lvcap">連続利用</div><b id="streak">1</b><span style="font-size:12px;color:var(--muted)"> 日</span></div>
+  </div>
+
+  <div class="grid" id="stats"></div>
+
+  <h2 class="sec">称号ロードマップ</h2>
+  <div class="titles" id="titles"></div>
+
+  <h2 class="sec">隠し称号</h2>
+  <div class="today" id="hidden">まだありません。（企業道OSロゴを5回クリックなどで解放）</div>
+
+  <h2 class="sec">今日の一言</h2>
+  <div class="today"><span id="todayline">静かに順調。</span><div class="sub">— 黒猫・黒犬より</div></div>
+
+  <div class="actions">
+    <a class="btn" href="index.html">← ミッションコントロールへ</a>
+    <button class="btn" id="openSettings">🐾 マスコット設定</button>
+    <button class="btn" id="testCele">🎉 祝福テスト</button>
+  </div>
+  <div class="note">※ 実績数は現在ローカル（このブラウザ）記録です。将来 <code>売上データ（デモ）</code> 等の実データへ接続できるよう、集計は分離しています。重要情報はミッションコントロール等の通常UICで確認してください。</div>
+</div>
+
+<script src="nav.js" data-active=""></script>
+<script src="mascot.js"></script>
+<script>
+(function(){
+  var TITLES=[{lv:1,name:"AI社長見習い"},{lv:5,name:"仕組み化の新人"},{lv:10,name:"自動化社長"},{lv:20,name:"AI会社の司令官"},{lv:30,name:"企業道マスター"},{lv:50,name:"未来の経営者"}];
+  var st={actions:0,tasks:0,prompts:0,approvals:0,errorsSolved:0,reviews:0,streak:1,hiddenTitle:""};
+  try{ Object.assign(st, JSON.parse(localStorage.getItem("osMascotStats_v1")||"{}")); }catch(e){}
+  var lv=Math.max(1, Math.floor(Math.sqrt(st.actions||0))+1);
+  var title=TITLES[0]; TITLES.forEach(function(t){ if(lv>=t.lv) title=t; });
+  document.getElementById("lv").textContent=lv;
+  document.getElementById("title").textContent=title.name;
+  document.getElementById("streak").textContent=st.streak||1;
+  var stats=[["完了タスク",st.tasks||0],["プロンプト実行",st.prompts||0],["承認処理",st.approvals||0],["改善・レビュー",st.reviews||0],["エラー解決",st.errorsSolved||0],["総アクション",st.actions||0]];
+  document.getElementById("stats").innerHTML=stats.map(function(s){return '<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>';}).join("");
+  document.getElementById("titles").innerHTML=TITLES.map(function(t){var cls=lv>=t.lv?"done":"locked";return '<div class="trow '+cls+'"><span class="lvtag">Lv.'+t.lv+'</span>'+t.name+'</div>';}).join("");
+  if(st.hiddenTitle){ document.getElementById("hidden").textContent="✨ "+st.hiddenTitle; }
+  var h=new Date().getHours(); document.getElementById("todayline").textContent = (h>=23||h<5)?"そろそろ休もう？":(title.name+"、今日もいい流れ。");
+  document.getElementById("openSettings").addEventListener("click",function(){ if(window.OSMascot) OSMascot.openSettings(); });
+  document.getElementById("testCele").addEventListener("click",function(){ if(window.OSMascot) OSMascot.celebrate(); });
+})();
+</script>
+<script src="demo-banner.js"></script>
+</body>
+</html>

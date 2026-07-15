@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-07-16 04:10",
+  "projects": [
+    {
+      "folder": "dummy/tsukinote",
+      "emoji": "📓",
+      "name": "月見ノート（ダミー）",
+      "status": "live",
+      "desc": "アイデアを素早く書き留める架空のメモアプリ。これはデモ用のダミー事業です。",
+      "links": [
+        {
+          "label": "サイトを開く（ダミー）",
+          "url": "https://example.com/tsukinote",
+          "primary": true
+        }
+      ],
+      "note": "※ これはダミーです。実在のサービスではありません。"
+    },
+    {
+      "folder": "dummy/todai",
+      "emoji": "🗼",
+      "name": "灯台サポート（ダミー）",
+      "status": "live",
+      "desc": "問い合わせに自動で一次対応する架空のサポートbot。デモ用ダミー。",
+      "links": [
+        {
+          "label": "サイトを開く（ダミー）",
+          "url": "https://example.com/todai",
+          "primary": true
+        }
+      ],
+      "note": "※ これはダミーです。"
+    },
+    {
+      "folder": "dummy/shiokaze",
+      "emoji": "📊",
+      "name": "潮風アナリティクス（ダミー）",
+      "status": "internal",
+      "desc": "SNS投稿を分析する架空の社内ツール。デモ用ダミー。",
+      "links": [],
+      "note": "※ これはダミーです。社内ツール想定。"
+    },
+    {
+      "folder": "dummy/koyomi",
+      "emoji": "📅",
+      "name": "こよみ予約（ダミー）",
+      "status": "dev",
+      "desc": "予約受付を自動化する架空のツール。開発中という想定のダミー。",
+      "links": [],
+      "note": "※ これはダミーです。"
+    }
+  ],
+  "sns": [
+    {
+      "emoji": "𝕏",
+      "name": "X（旧Twitter）",
+      "handle": "@example_demo",
+      "url": "https://example.com/x"
+    },
+    {
+      "emoji": "📸",
+      "name": "Instagram",
+      "handle": "@example_demo",
+      "url": "https://example.com/ig"
+    }
+  ],
+  "autoDetectedCount": 0
+}

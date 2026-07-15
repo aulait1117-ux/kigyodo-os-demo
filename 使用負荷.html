@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業道 Claude使用負荷</title>
+<style>
+  :root {
+    color-scheme: dark;
+    /* ポートフォリオ調テーマ（2026-07-07 社長要望で移植）。緑=正常/赤=異常などの状態色は視認性維持のため据え置き */
+    --bg0: #16140f; --bg1: #1c1913; --bg2: #211d15;
+    --glass: rgba(240,234,220,.028); --glass2: rgba(240,234,220,.045);
+    --border: rgba(240,234,220,.09); --border-strong: rgba(240,234,220,.16);
+    --text: #f0eadc; --muted: #9c937f; --dim: #726b59;
+    --cyan: #8fb0a0; --purple: #ac91cc; --green: #8fb96e; --gold: #d6ab57;
+    --yellow: #dcb257; --orange: #dc9457; --red: #e0705a; --gray: #8a8171;
+    --accent: #8fb0a0; --accent-dim: rgba(143,176,160,.14);
+    --serif: "Times New Roman",Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+  body {
+    background: var(--bg0);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 20% -10%, rgba(143,176,160,.10), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 90% 0%, rgba(172,145,204,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0) 40%, var(--bg0));
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(240,234,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,234,220,.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    animation: gridDrift 60s linear infinite;
+    opacity: .5;
+  }
+  @keyframes gridDrift { from { background-position: 0 0, 0 0; } to { background-position: 84px 84px, 84px 84px; } }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,234,220,.03);
+  }
+
+  main { max-width: 820px; margin: 0 auto; padding: 16px 10px 40px; position: relative; z-index: 1; }
+
+  @media (max-width: 640px) {
+    main { padding: 10px 6px 24px; }
+    .page-head { padding: 12px 14px; }
+    .page-head h1 { font-size: 15px; }
+  }
+
+  .page-head { padding: 16px 20px; margin-bottom: 12px; }
+  .page-head h1 { margin: 0 0 4px; font-size: 19px; letter-spacing: .02em; }
+  .page-head .sub { font-size: 12px; color: var(--muted); }
+  #freshness { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  .panel { padding: 14px 16px; margin-bottom: 12px; }
+  .panel h2 { font-size: 11px; margin: 0 0 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+  .stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat-tile { padding: 12px 14px; border-radius: 10px; background: rgba(240,234,220,.03); border: 1px solid var(--border); }
+  .stat-tile .label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .stat-tile .value { font-size: 17px; color: var(--text); }
+
+  .meter-row { margin-bottom: 16px; }
+  .meter-row:last-child { margin-bottom: 0; }
+  .meter-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 10px; }
+  .meter-head .name { font-size: 13px; color: var(--text); }
+  .meter-head .name .sub { display: block; font-size: 10.5px; color: var(--dim); font-weight: normal; margin-top: 2px; }
+  .meter-head .pct { font-size: 15px; font-weight: 600; }
+  .meter-track { height: 8px; border-radius: 999px; background: rgba(240,234,220,.06); overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+  .meter-fill.low { background: var(--green); }
+  .meter-fill.mid { background: var(--yellow); }
+  .meter-fill.high { background: var(--orange); }
+  .meter-fill.crit { background: var(--red); }
+  .pct.low { color: var(--green); }
+  .pct.mid { color: var(--yellow); }
+  .pct.high { color: var(--orange); }
+  .pct.crit { color: var(--red); }
+
+  .advice-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .advice-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .advice-title.provisional { color: var(--muted); font-style: italic; font-weight: normal; }
+  .advice-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; padding: 2px 9px; border-radius: 999px; }
+  .advice-badge.on { background: rgba(143,185,110,.15); color: var(--green); }
+  .advice-badge.off { background: rgba(240,234,220,.06); color: var(--dim); }
+  .tip-row { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(240,234,220,.06); }
+  .tip-row:first-of-type { border-top: none; padding-top: 0; }
+  .tip-row .tip-signal { flex-shrink: 0; font-size: 10.5px; color: var(--cyan); background: rgba(143,176,160,.1); border: 1px solid rgba(143,176,160,.25); border-radius: 999px; padding: 3px 10px; height: fit-content; white-space: nowrap; }
+  .tip-row .tip-advice { font-size: 13px; line-height: 1.6; }
+
+  .note-box {
+    padding: 12px 16px; border-radius: 10px; background: rgba(220,178,87,.06);
+    border: 1px solid rgba(220,178,87,.3); font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 4px;
+  }
+  .note-box strong { color: var(--yellow); }
+
+  .au-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  #accountUsageMeta { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+  #accountUsageMeta .plan-chip { display: inline-block; padding: 1px 9px; border-radius: 999px; background: rgba(172,145,204,.15); color: var(--purple); margin-right: 8px; }
+  #accountUsageMeta .stale { color: var(--orange); }
+  .au-contrib { margin-top: 14px; border-top: 1px solid rgba(240,234,220,.06); padding-top: 12px; }
+  .au-contrib .au-contrib-title { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .au-contrib .tip-row { display: flex; gap: 10px; padding: 7px 0; }
+  .au-contrib .tip-row .tip-signal { flex-shrink: 0; font-size: 11px; color: var(--gold); background: rgba(214,171,87,.1); border: 1px solid rgba(214,171,87,.25); border-radius: 999px; padding: 2px 9px; height: fit-content; }
+  .au-contrib .tip-row .tip-advice { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  #usageEditForm { margin-top: 14px; border-top: 1px solid rgba(240,234,220,.08); padding-top: 14px; }
+  .au-form-hint { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+  .au-field { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .au-input { display: block; width: 100%; margin-top: 5px; background: rgba(240,234,220,.04); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; color: var(--text); font-size: 13px; outline: none; font-family: inherit; }
+  .au-input:focus { border-color: var(--cyan); }
+  .au-input.pct-input { max-width: 120px; }
+  .au-meter-input-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px; }
+  .au-meter-input-row .au-field { margin-bottom: 0; }
+  .au-meter-input-row .grow { flex: 1; min-width: 140px; }
+  .au-form-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .au-save-status { font-size: 11.5px; }
+  .empty-note { padding: 20px; text-align: center; color: var(--dim); font-size: 12.5px; }
+  .error-box { background: #2a1414; border: 1px solid var(--red); border-radius: 12px; padding: 16px; margin: 16px 10px; font-size: 13px; }
+  footer { padding: 16px; text-align: center; color: var(--dim); font-size: 11px; position: relative; z-index:1; }
+
+  .page-help { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .url-copy-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(240,234,220,.05); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 6px 11px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+    transition: background .15s ease, color .15s ease; margin-top: 8px;
+  }
+  .url-copy-btn:hover { background: rgba(240,234,220,.09); color: var(--text); }
+  .url-copy-btn.copied { background: rgba(143,185,110,.18); border-color: var(--green); color: var(--green); }
+</style>
+<link rel="stylesheet" href="os-theme.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<div id="os-nav"></div>
+
+<main>
+  <div class="page-head glass">
+    <h1>📈 Claude使用負荷（ローカル概算）</h1>
+    <div class="page-help">Claude Codeアプリの「Account &amp; Usage」パネルにある『何が使用量を押し上げているか』の分析を、この端末のセッションログから概算再現したものです。企業道ライブマップサーバー稼働中は30分おきに自動再生成されます（サーバーが落ちている間は更新が止まります）。</div>
+    <div class="sub">対象：（デモ環境のセッションフォルダ） 配下の *.jsonl（このマシンの企業道セッションのみ。他端末・claude.aiの利用は含みません）</div>
+    <div id="freshness">読み込み中...</div>
+    <button type="button" class="url-copy-btn" id="urlCopyBtn">🔗 この画面のURLをコピー</button>
+  </div>
+
+  <div class="note-box glass" style="margin-bottom:12px;">
+    <strong>ℹ️ 上の「使用状況」は自動取得です：</strong> Session(5時間枠)・Weekly(7日枠)の使用率%は、
+    Claude Code本体と同じ非公式エンドポイント(<code>/api/oauth/usage</code>)から
+    <strong>20分ごとに自動取得</strong>しています（「🔄 今すぐ取得」で即時更新も可）。未文書のため
+    Claude Code更新で取得が壊れる可能性があり、その場合は直近値のまま「✕取得失敗」が出るので
+    「✏️ 手動」で入力してください。下の「Claude使用負荷」以降は、この端末のローカルセッションログから
+    自動集計している別物の概算です。
+  </div>
+
+  <div id="errorBox" class="error-box" style="display:none"></div>
+
+  <!-- 使用状況（Account & Usage）＝手入力パネル。ローカルログ集計（下の#app）とは独立して
+       表示するため、#appの外に置く（使用負荷データが空・取得失敗でもこのパネルは出す） -->
+  <div class="panel glass" id="accountUsageSection" style="display:none">
+    <div class="au-head">
+      <h2 style="margin:0;">🎛 使用状況（Account &amp; Usage）</h2>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span id="usageFetchStatus" class="au-save-status"></span>
+        <button type="button" class="url-copy-btn" id="usageFetchBtn" style="margin-top:0;">🔄 今すぐ取得</button>
+        <button type="button" class="url-copy-btn" id="usageEditBtn" style="margin-top:0;">✏️ 手動</button>
+      </div>
+    </div>
+    <div id="accountUsageMeta"></div>
+    <div id="accountUsageMeters"></div>
+    <div id="accountUsageContributing"></div>
+
+    <form id="usageEditForm" style="display:none;">
+      <div class="au-form-hint">Claude Codeの <code>/usage</code> 画面を見て、現在の値を入力してください（数値のみ・0〜100）。</div>
+      <label class="au-field">プラン
+        <input type="text" id="fPlan" class="au-input" maxlength="60" placeholder="例：Claude max">
+      </label>
+      <div id="usageMeterInputs"></div>
+      <div class="au-form-actions">
+        <button type="submit" class="url-copy-btn" id="usageSaveBtn" style="margin-top:0;">💾 保存</button>
+        <button type="button" class="url-copy-btn" id="usageCancelBtn" style="margin-top:0;">キャンセル</button>
+        <span id="usageSaveStatus" class="au-save-status"></span>
+      </div>
+    </form>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="panel glass" id="adviceSection" style="display:none">
+      <h2>直近セッションへのモード助言</h2>
+      <div id="adviceBody"></div>
+    </div>
+
+    <div class="panel glass">
+      <h2>直近24時間の内訳</h2>
+      <div class="stat-strip" id="statStrip"></div>
+    </div>
+
+    <div class="panel glass">
+      <h2>何が使用量を押し上げているか（推定トークン数で重み付け）</h2>
+      <div id="meterList"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  データ元：<code>（デモ用データ生成）</code>（ローカルセッションログを解析）／
+  企業道ライブマップサーバー（<code>live_status_server.py</code>）稼働中は30分おきに自動再生成／
+  手動再生成：<code>python （デモ用データ生成）</code>
+</footer>
+
+<script src="nav.js" data-active="usage-load"></script>
+<script src="command-palette.js"></script>
+<script>
+function esc(s) { return (s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])); }
+
+function wireUrlCopyBtn() {
+  const btn = document.getElementById("urlCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(window.location.href); } catch (e) {}
+    const orig = btn.textContent;
+    btn.textContent = "✓ コピーしました";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+  });
+}
+wireUrlCopyBtn();
+
+function tier(pct) {
+  if (pct >= 75) return "crit";
+  if (pct >= 50) return "high";
+  if (pct >= 25) return "mid";
+  return "low";
+}
+
+function renderStats(data) {
+  const strip = document.getElementById("statStrip");
+  strip.innerHTML = "";
+  const tiles = [
+    ["対象セッション", `${data.sessionCount}件`],
+    ["ディスク上の全セッション", `${data.totalSessionsOnDisk}件`],
+    ["対象ターン数", `${data.turnCount.toLocaleString()}件`],
+    ["推定合計トークン数", data.totalWeightTokens.toLocaleString()],
+  ];
+  tiles.forEach(([label, value]) => {
+    const div = document.createElement("div");
+    div.className = "stat-tile";
+    div.innerHTML = `<div class="label">${esc(label)}</div><div class="value">${esc(value)}</div>`;
+    strip.appendChild(div);
+  });
+}
+
+function renderMeters(data) {
+  const list = document.getElementById("meterList");
+  list.innerHTML = "";
+  const th = data.thresholds || {};
+  const rows = [
+    ["サブエージェント多用セッション", data.subagentHeavyPct, `Agent/Workflowツールをセッション中に${th.subagentHeavyCalls}回以上呼び出した`],
+    ["長時間セッション", data.longSessionPct, `セッション開始〜最終発言が${th.longSessionHours}時間以上続いた`],
+    ["高コンテキストのターン", data.highContextPct, `1ターンの推定コンテキストが${(th.highContextTokens||0).toLocaleString()}トークンを超えた`],
+    ["並列セッション稼働時", data.highParallelPct, `同時に${th.parallelSessions}セッション以上が稼働していた`],
+  ];
+  rows.forEach(([name, pct, sub]) => {
+    const t = tier(pct);
+    const row = document.createElement("div");
+    row.className = "meter-row";
+    row.innerHTML = `
+      <div class="meter-head">
+        <span class="name">${esc(name)}<span class="sub">${esc(sub)}</span></span>
+        <span class="pct ${t}">${pct}%</span>
+      </div>
+      <div class="meter-track"><div class="meter-fill ${t}" style="width:${Math.min(100, pct)}%"></div></div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function renderAdvice(data) {
+  const advice = data.sessionModeAdvice;
+  const section = document.getElementById("adviceSection");
+  if (!advice) {
+    section.style.display = "none";
+    return;
+  }
+  section.style.display = "block";
+  const body = document.getElementById("adviceBody");
+  const statusBadge = advice.isOngoing
+    ? `<span class="advice-badge on">● 稼働中</span>`
+    : `<span class="advice-badge off">○ 非アクティブ</span>`;
+  const tipsHtml = (advice.tips || []).map(t => `
+    <div class="tip-row">
+      <span class="tip-signal">${esc(t.signal)}</span>
+      <span class="tip-advice">${esc(t.advice)}</span>
+    </div>
+  `).join("");
+  const titleHtml = advice.sessionTitle
+    ? `<span class="advice-title${advice.sessionTitleConfirmed ? "" : " provisional"}">${esc(advice.sessionTitle)}</span>`
+    : "";
+  body.innerHTML = `
+    <div class="advice-head">
+      ${statusBadge}
+      ${titleHtml}
+      <span>セッション ${esc(advice.sessionIdShort)}…／最終活動 ${esc(advice.lastActivity)}／稼働時間 約${advice.durationHours}時間</span>
+    </div>
+    ${tipsHtml}
+  `;
+}
+
+// ===== 使用状況（Account & Usage）＝手入力値パネル =====
+let accountUsageData = null;
+
+function daysSince(ymdHm) {
+  // "2026-07-07 13:10" 形式を Date に。壊れていたら null
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymdHm || "");
+  if (!m) return null;
+  const then = new Date(+m[1], +m[2] - 1, +m[3]);
+  const now = new Date();
+  return Math.floor((now - then) / 86400000);
+}
+
+function renderAccountUsage(data) {
+  const section = document.getElementById("accountUsageSection");
+  if (!data || !Array.isArray(data.meters)) { section.style.display = "none"; return; }
+  section.style.display = "block";
+  accountUsageData = data;
+
+  const stale = daysSince(data.updatedAt);
+  const staleWarn = (stale !== null && stale >= 1)
+    ? `<span class="stale">⚠️ ${stale}日前の値です。最新化するには「🔄 更新」</span>`
+    : "";
+  document.getElementById("accountUsageMeta").innerHTML =
+    `<span class="plan-chip">${esc(data.plan || "プラン不明")}</span>`
+    + `最終更新：${esc(data.updatedAt || "-")}（${esc(data.updatedBy || "-")}） ${staleWarn}`;
+
+  const meters = document.getElementById("accountUsageMeters");
+  meters.innerHTML = "";
+  data.meters.forEach(m => {
+    const pct = Number(m.pct) || 0;
+    const t = tier(pct);
+    const reset = m.resetsIn ? `<span class="sub">リセット：${esc(m.resetsIn)}</span>` : "";
+    const row = document.createElement("div");
+    row.className = "meter-row";
+    row.innerHTML = `
+      <div class="meter-head">
+        <span class="name">${esc(m.label || m.key || "")}<span class="sub">${esc(m.sub || "")}</span>${reset}</span>
+        <span class="pct ${t}">${pct}%</span>
+      </div>
+      <div class="meter-track"><div class="meter-fill ${t}" style="width:${Math.min(100, pct)}%"></div></div>`;
+    meters.appendChild(row);
+  });
+
+  const contribWrap = document.getElementById("accountUsageContributing");
+  const contrib = Array.isArray(data.contributing) ? data.contributing : [];
+  if (contrib.length) {
+    contribWrap.innerHTML = `<div class="au-contrib">
+      <div class="au-contrib-title">何が使用量を押し上げているか</div>
+      ${contrib.map(c => `<div class="tip-row"><span class="tip-signal">${esc(String(c.pct))}%</span><span class="tip-advice">${esc(c.text || "")}</span></div>`).join("")}
+    </div>`;
+  } else {
+    contribWrap.innerHTML = "";
+  }
+}
+
+function openUsageEditForm() {
+  const data = accountUsageData;
+  if (!data) return;
+  document.getElementById("fPlan").value = data.plan || "";
+  const wrap = document.getElementById("usageMeterInputs");
+  wrap.innerHTML = "";
+  (data.meters || []).forEach((m, i) => {
+    const row = document.createElement("div");
+    row.className = "au-meter-input-row";
+    row.innerHTML = `
+      <label class="au-field grow">${esc(m.label || m.key)}（%）
+        <input type="number" min="0" max="100" step="0.1" class="au-input pct-input" data-key="${esc(m.key)}" value="${Number(m.pct) || 0}">
+      </label>
+      <label class="au-field grow">リセットまで
+        <input type="text" class="au-input" data-reset="${esc(m.key)}" maxlength="40" value="${esc(m.resetsIn || "")}" placeholder="例：約4時間後">
+      </label>`;
+    wrap.appendChild(row);
+  });
+  document.getElementById("usageSaveStatus").textContent = "";
+  document.getElementById("usageEditForm").style.display = "block";
+  document.getElementById("usageEditBtn").style.display = "none";
+}
+
+function closeUsageEditForm() {
+  document.getElementById("usageEditForm").style.display = "none";
+  document.getElementById("usageEditBtn").style.display = "";
+}
+
+async function saveUsage(ev) {
+  ev.preventDefault();
+  const statusEl = document.getElementById("usageSaveStatus");
+  const saveBtn = document.getElementById("usageSaveBtn");
+  const meters = [];
+  document.querySelectorAll("#usageMeterInputs .pct-input").forEach(inp => {
+    const key = inp.getAttribute("data-key");
+    const resetInp = document.querySelector(`#usageMeterInputs [data-reset="${key}"]`);
+    meters.push({ key, pct: inp.value, resetsIn: resetInp ? resetInp.value : "" });
+  });
+  const payload = { plan: document.getElementById("fPlan").value, meters };
+  saveBtn.disabled = true;
+  statusEl.style.color = "var(--muted)";
+  statusEl.textContent = "保存中...";
+  try {
+    const res = await fetch("/api/save-usage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (res.ok && data.ok) {
+      renderAccountUsage(data.data);
+      closeUsageEditForm();
+    } else {
+      statusEl.style.color = "var(--red)";
+      statusEl.textContent = "✕ " + (data.error || `保存に失敗しました（HTTP ${res.status}）`);
+    }
+  } catch (e) {
+    statusEl.style.color = "var(--red)";
+    statusEl.textContent = "✕ 通信エラー：" + e.message;
+  } finally {
+    saveBtn.disabled = false;
+  }
+}
+
+async function refreshUsageNow() {
+  const btn = document.getElementById("usageFetchBtn");
+  const statusEl = document.getElementById("usageFetchStatus");
+  btn.disabled = true;
+  statusEl.style.color = "var(--muted)";
+  statusEl.textContent = "取得中...";
+  try {
+    const res = await fetch("/api/refresh-usage", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (res.ok && data.ok) {
+      renderAccountUsage(data.data);
+      statusEl.style.color = "var(--green)";
+      statusEl.textContent = "✓ 取得しました";
+      setTimeout(() => { statusEl.textContent = ""; }, 2500);
+    } else {
+      statusEl.style.color = "var(--red)";
+      statusEl.textContent = "✕ " + (data.error || `取得失敗（HTTP ${res.status}）`) + "／✏️手動で入力できます";
+    }
+  } catch (e) {
+    statusEl.style.color = "var(--red)";
+    statusEl.textContent = "✕ 通信エラー：" + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("usageFetchBtn").addEventListener("click", refreshUsageNow);
+document.getElementById("usageEditBtn").addEventListener("click", openUsageEditForm);
+document.getElementById("usageCancelBtn").addEventListener("click", closeUsageEditForm);
+document.getElementById("usageEditForm").addEventListener("submit", saveUsage);
+
+async function loadAccountUsage() {
+  try {
+    const res = await fetch("使用状況.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    renderAccountUsage(await res.json());
+  } catch (e) { /* 使用状況.jsonが無ければパネルは非表示のまま（本体の使用負荷表示は継続） */ }
+}
+
+function render(data) {
+  document.getElementById("errorBox").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("freshness").textContent =
+    `最終更新：${data.generatedAt}（対象期間：直近${data.windowHours}時間）`;
+
+  if (!data.turnCount) {
+    document.getElementById("app").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    box.textContent = "対象期間内にセッションデータが見つかりませんでした。";
+    return;
+  }
+
+  renderAdvice(data);
+  renderStats(data);
+  renderMeters(data);
+}
+
+async function load() {
+  try {
+    const res = await fetch("使用負荷.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    render(await res.json());
+  } catch (e) {
+    document.getElementById("app").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    box.innerHTML = `<strong>データを読み込めませんでした。</strong><br>
+      理由：${e.message}<br><br>
+      <code>python （デモ用データ生成）</code> を実行してからリロードしてください。`;
+  }
+}
+
+loadAccountUsage();
+load();
+</script>
+<script src="mascot.js"></script>
+<script src="demo-banner.js"></script>
+</body>
+</html>

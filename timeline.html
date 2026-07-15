@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業道 タイムライン</title>
+<style>
+  :root {
+    color-scheme: dark;
+    /* ポートフォリオ調テーマ（2026-07-07 社長要望で移植）。緑=正常/赤=異常などの状態色は視認性維持のため据え置き */
+    --bg0: #16140f; --bg1: #1c1913; --bg2: #211d15;
+    --glass: rgba(240,234,220,.028); --glass2: rgba(240,234,220,.045);
+    --border: rgba(240,234,220,.09); --border-strong: rgba(240,234,220,.16);
+    --text: #f0eadc; --muted: #9c937f; --dim: #726b59;
+    --cyan: #8fb0a0; --purple: #ac91cc; --green: #8fb96e; --gold: #d6ab57;
+    --yellow: #dcb257; --orange: #dc9457; --red: #e0705a; --gray: #8a8171;
+    --accent: #8fb0a0; --accent-dim: rgba(143,176,160,.14);
+    --serif: "Times New Roman",Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+  body {
+    background: var(--bg0);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 20% -10%, rgba(143,176,160,.10), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 90% 0%, rgba(172,145,204,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0) 40%, var(--bg0));
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(240,234,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,234,220,.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    animation: gridDrift 60s linear infinite;
+    opacity: .5;
+  }
+  @keyframes gridDrift { from { background-position: 0 0, 0 0; } to { background-position: 84px 84px, 84px 84px; } }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,234,220,.03);
+  }
+
+  main { max-width: 980px; margin: 0 auto; padding: 16px 10px 40px; position: relative; z-index: 1; }
+
+  @media (max-width: 640px) {
+    main { padding: 10px 6px 24px; }
+    .page-head { padding: 12px 14px; }
+    .page-head h1 { font-size: 15px; }
+    .filter-bar { padding: 10px 12px; }
+  }
+
+  .page-head { padding: 16px 20px; margin-bottom: 12px; }
+  .page-head h1 { margin: 0 0 4px; font-size: 19px; letter-spacing: .02em; }
+  .page-head .sub { font-size: 12px; color: var(--muted); }
+  #freshness { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  #freshness.stale { color: var(--red); font-weight: bold; }
+
+  .filter-bar { padding: 12px 16px; margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .filter-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .filter-group .fg-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: 2px; }
+  .chip-btn {
+    font-size: 11.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    background: rgba(240,234,220,.05); border: 1px solid var(--border); color: var(--muted);
+    transition: all .15s ease; user-select: none;
+  }
+  .chip-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip-btn.active { background: rgba(143,176,160,.18); border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+  .chip-btn.active[data-sev="S"] { background: rgba(224,112,90,.2); border-color: var(--red); color: var(--red); }
+  .search-input {
+    flex: 1; min-width: 160px; background: rgba(240,234,220,.04); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 12px; color: var(--text); font-size: 12.5px; outline: none;
+  }
+  .search-input:focus { border-color: var(--cyan); }
+  .search-input::placeholder { color: var(--dim); }
+
+  .panel { padding: 14px 16px; margin-bottom: 12px; }
+  .panel h2 { font-size: 11px; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; display:flex; align-items:center; gap:6px; }
+  .panel h2 .count { color: var(--text); background: rgba(240,234,220,.06); border-radius: 999px; padding: 1px 8px; font-size: 10px; }
+
+  .tl-item { display:flex; gap:10px; padding: 9px 6px; border-bottom: 1px solid rgba(240,234,220,.04); font-size:12.5px; animation: slideIn .3s ease; align-items: flex-start; }
+  @keyframes slideIn { from { opacity:0; transform: translateX(8px);} to { opacity:1; transform:none;} }
+  .tl-icon { width:20px; text-align:center; flex-shrink:0; font-size: 13px; margin-top: 1px; }
+  .tl-item.sev-S { color: var(--red); }
+  .tl-item.sev-A { color: var(--text); }
+  .tl-item.sev-B, .tl-item.sev-C { color: var(--dim); font-size: 11.5px; }
+  .tl-time { color: var(--dim); font-variant-numeric: tabular-nums; flex-shrink:0; width: 42px; }
+  .tl-source { display: inline-block; font-size: 9.5px; color: var(--muted); background: rgba(240,234,220,.05); border-radius: 5px; padding: 1px 6px; margin-right: 6px; }
+  .tl-group-badge { background: rgba(240,234,220,.08); border-radius: 999px; padding: 0 6px; font-size: 9px; color: var(--muted); margin-left: 4px; }
+  .tl-body { flex: 1; min-width: 0; line-height: 1.5; overflow-wrap: break-word; word-break: break-word; }
+
+  .day-divider { display: flex; align-items: center; gap: 10px; margin: 18px 0 4px; color: var(--muted); font-size: 11px; }
+  .day-divider::before, .day-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--muted); padding: 4px 6px 0; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+
+  .empty-note { padding: 20px; text-align: center; color: var(--dim); font-size: 12.5px; }
+  .error-box { background: #2a1414; border: 1px solid var(--red); border-radius: 12px; padding: 16px; margin: 16px 10px; font-size: 13px; }
+  footer { padding: 16px; text-align: center; color: var(--dim); font-size: 11px; position: relative; z-index:1; }
+
+  /* ===== 共通：ヘルプ一言／URLコピー ===== */
+  .page-help { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .url-copy-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(240,234,220,.05); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 6px 11px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+    transition: background .15s ease, color .15s ease; margin-top: 8px;
+  }
+  .url-copy-btn:hover { background: rgba(240,234,220,.09); color: var(--text); }
+  .url-copy-btn.copied { background: rgba(143,185,110,.18); border-color: var(--green); color: var(--green); }
+</style>
+<link rel="stylesheet" href="os-theme.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<div id="os-nav"></div>
+
+<main>
+  <div class="page-head glass">
+    <h1>🕒 企業道 タイムライン</h1>
+    <div class="page-help">ここでは全社のできごとを時系列で確認・検索できます</div>
+    <div class="sub">全社イベントログ・Discord通知・スマホ指示・品質管理部レビューを時系列で表示</div>
+    <div id="freshness">読み込み中...</div>
+    <button type="button" class="url-copy-btn" id="urlCopyBtn">🔗 この画面のURLをコピー</button>
+  </div>
+
+  <div id="errorBox" class="error-box" style="display:none"></div>
+
+  <div id="app" style="display:none">
+    <div class="filter-bar glass">
+      <div class="filter-group">
+        <span class="fg-label">発生源</span>
+        <span class="chip-btn active" data-filter-source="__all__">すべて</span>
+      </div>
+      <div class="filter-group">
+        <span class="fg-label">重要度</span>
+        <span class="chip-btn active" data-filter-sev="__all__">すべて</span>
+        <span class="chip-btn" data-filter-sev="S" data-sev="S">S</span>
+        <span class="chip-btn" data-filter-sev="A" data-sev="A">A</span>
+        <span class="chip-btn" data-filter-sev="B" data-sev="B">B</span>
+        <span class="chip-btn" data-filter-sev="C" data-sev="C">C</span>
+      </div>
+      <input type="text" id="searchBox" class="search-input" placeholder="キーワードで検索（発生源・内容）">
+    </div>
+
+    <div class="panel glass">
+      <h2>📜 イベント一覧 <span class="count" id="tlCount">0</span></h2>
+      <div id="timeline"></div>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot" style="background:#e0705a"></span>S＝重要・要対応</span>
+      <span><span class="dot" style="background:#f0eadc"></span>A＝通常</span>
+      <span><span class="dot" style="background:#726b59"></span>B/C＝軽微</span>
+      <span>同一の発生源＋内容が連続する場合は「×N」でまとめて表示</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  企業道ライブ状態.json（timeline配列）を直接参照。データ元：<code>（デモ用データ生成）</code> ／ 正本：<code>00_本部/（イベントログ・デモ）</code>
+</footer>
+
+<script src="nav.js" data-active="timeline"></script>
+<script src="command-palette.js"></script>
+<script>
+let rawTimeline = [];
+let activeSourceFilter = "__all__";
+let activeSevFilter = "__all__";
+let searchQuery = "";
+
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+function esc(s) { return (s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])); }
+
+function wireUrlCopyBtn() {
+  const btn = document.getElementById("urlCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(window.location.href); } catch (e) {}
+    const orig = btn.textContent;
+    btn.textContent = "✓ コピーしました";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+  });
+}
+wireUrlCopyBtn();
+
+function parseLocalDate(s) {
+  const m = s && s.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+  if (!m) return NaN;
+  return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5]).getTime();
+}
+
+function sevIcon(sev) {
+  return {S:"🔴", A:"🟠", B:"🟡", C:"⚪"}[sev] || "🔵";
+}
+
+// イベント文の先頭に実際の重要度ラベル（例："[S] ..."）があればそれを優先する。
+// ない場合のみ、特定キーワード＝S・上位3件をA・それ以外はCという推定ロジックにフォールバックする
+// （2026-07-05、総合修正監査で発見・修正：以前は実ラベルを無視して推定だけで色分けしており、
+// 例えば実際に[S]と書かれたイベントが⚪Cで表示されるなど、表示と実データが食い違っていた）
+function inferSeverity(e, indexInGroup) {
+  const labeled = e.event.match(/^\[(S|A|B|C)\]/);
+  if (labeled) return labeled[1];
+  return /S判定|停止|差し戻し|エラー/.test(e.event) ? "S" : (indexInGroup < 3 ? "A" : "C");
+}
+
+function renderFreshness(data) {
+  const fresh = document.getElementById("freshness");
+  fresh.textContent = "最終更新：" + data.lastUpdated;
+  fresh.className = "";
+  const ageMin = (Date.now() - parseLocalDate(data.lastUpdated)) / 60000;
+  if (isFinite(ageMin) && ageMin > 120) {
+    fresh.classList.add("stale");
+    fresh.textContent += `（⚠️${Math.round(ageMin/60)}時間未更新）`;
+  }
+}
+
+function buildSourceFilters(items) {
+  const bar = document.querySelector('.filter-group [data-filter-source="__all__"]').parentElement;
+  // 既存の「すべて」以外を一旦削除してから再構築（データ更新のたびに再生成するため）
+  [...bar.querySelectorAll('.chip-btn:not([data-filter-source="__all__"])')].forEach(n => n.remove());
+  const sources = [...new Set(items.map(e => e.source))].sort();
+  sources.forEach(s => {
+    bar.appendChild(el(`<span class="chip-btn" data-filter-source="${esc(s)}">${esc(s)}</span>`));
+  });
+}
+
+function groupConsecutive(items) {
+  // index.htmlのrenderTimeline()と同じ「同一source+eventの連続」グループ化ロジックを踏襲
+  const grouped = [];
+  for (const e of items) {
+    const last = grouped[grouped.length-1];
+    if (last && last.source === e.source && last.event === e.event) {
+      last.count++; last.lastTime = e.time;
+    } else {
+      grouped.push({ ...e, count: 1, lastTime: e.time });
+    }
+  }
+  // 重要度はここで1回だけ確定させる（グループ化直後のインデックス基準）。
+  // 以前はapplyFiltersとrenderTimelineがそれぞれ別のインデックス（フィルタ前／フィルタ後）で
+  // inferSeverityを再計算しており、「重要度Cで絞り込んだのに表示は🟠A」という食い違いが
+  // 発生していた（2026-07-05、総合修正監査で発見・修正）。
+  grouped.forEach((e, i) => { e.sev = inferSeverity(e, i); });
+  return grouped;
+}
+
+function applyFilters(grouped) {
+  return grouped.filter((e) => {
+    if (activeSevFilter !== "__all__" && e.sev !== activeSevFilter) return false;
+    if (activeSourceFilter !== "__all__" && e.source !== activeSourceFilter) return false;
+    if (searchQuery) {
+      const hay = (e.source + " " + e.event).toLowerCase();
+      if (!hay.includes(searchQuery.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+
+function renderTimeline() {
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = "";
+  const items = rawTimeline.slice().reverse(); // 新しい順
+  const grouped = groupConsecutive(items);
+  const filtered = applyFilters(grouped);
+
+  document.getElementById("tlCount").textContent = filtered.length;
+
+  if (!filtered.length) {
+    tl.appendChild(el(`<div class="empty-note">${rawTimeline.length ? "条件に一致する記録がありません" : "本日分の記録なし"}</div>`));
+    return;
+  }
+
+  filtered.forEach((e) => {
+    const sev = e.sev;
+    tl.appendChild(el(`
+      <div class="tl-item sev-${sev}">
+        <span class="tl-icon">${sevIcon(sev)}</span>
+        <span class="tl-time">${esc(e.time)}</span>
+        <div class="tl-body"><span class="tl-source">${esc(e.source)}</span>${esc(e.event)}${e.count>1?`<span class="tl-group-badge">×${e.count}</span>`:""}</div>
+      </div>`));
+  });
+}
+
+function wireFilters() {
+  document.addEventListener("click", (ev) => {
+    const srcBtn = ev.target.closest("[data-filter-source]");
+    if (srcBtn) {
+      document.querySelectorAll("[data-filter-source]").forEach(b => b.classList.remove("active"));
+      srcBtn.classList.add("active");
+      activeSourceFilter = srcBtn.dataset.filterSource;
+      renderTimeline();
+      return;
+    }
+    const sevBtn = ev.target.closest("[data-filter-sev]");
+    if (sevBtn) {
+      document.querySelectorAll("[data-filter-sev]").forEach(b => b.classList.remove("active"));
+      sevBtn.classList.add("active");
+      activeSevFilter = sevBtn.dataset.filterSev;
+      renderTimeline();
+      return;
+    }
+  });
+  document.getElementById("searchBox").addEventListener("input", (ev) => {
+    searchQuery = ev.target.value.trim();
+    renderTimeline();
+  });
+}
+
+function render(data) {
+  document.getElementById("errorBox").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  renderFreshness(data);
+  rawTimeline = data.timeline || [];
+  buildSourceFilters(rawTimeline.slice().reverse());
+  renderTimeline();
+}
+
+async function load() {
+  try {
+    const res = await fetch("企業道ライブ状態.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    render(await res.json());
+  } catch (e) {
+    document.getElementById("app").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    box.innerHTML = `<strong>データを読み込めませんでした。</strong><br>
+      理由：${e.message}<br><br>
+      よくある原因：<br>
+      ・file:// で直接開いている（ブラウザのCORS制限でJSONを読めません）<br>
+      　→ <code>python （デモサーバー）</code> を実行してから
+      <code>http://127.0.0.1:8765/</code> を開いてください（スマホから見る場合は <code>--lan</code> を追加）<br>
+      ・企業道ライブ状態.json がまだ生成されていない<br>
+      　→ <code>python （デモ用データ生成）</code> を実行してください`;
+  }
+}
+
+wireFilters();
+load();
+setInterval(load, 30000);
+</script>
+<script src="mascot.js"></script>
+<script src="demo-banner.js"></script>
+</body>
+</html>

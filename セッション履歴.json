@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-07-16 04:10",
+  "sessionCount": 24,
+  "sourceDir": "（デモ用ダミー）",
+  "note": "会話本文は含みません。これはデモ用の架空セッション一覧です。",
+  "sessions": [
+    {
+      "sessionId": "demo0000-0000-0000-0000-000000000000",
+      "sessionIdShort": "demo0000",
+      "title": "新機能の設計",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-16 04:10",
+      "lastActivityIso": "2026-07-16T04:10:10+09:00",
+      "sizeKb": 80.5
+    },
+    {
+      "sessionId": "demo0001-0000-0000-0000-000000000001",
+      "sessionIdShort": "demo0001",
+      "title": "デザイン調整",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-15 22:10",
+      "lastActivityIso": "2026-07-15T22:10:10+09:00",
+      "sizeKb": 117.5
+    },
+    {
+      "sessionId": "demo0002-0000-0000-0000-000000000002",
+      "sessionIdShort": "demo0002",
+      "title": "LP文章の推敲",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-15 16:10",
+      "lastActivityIso": "2026-07-15T16:10:10+09:00",
+      "sizeKb": 154.5
+    },
+    {
+      "sessionId": "demo0003-0000-0000-0000-000000000003",
+      "sessionIdShort": "demo0003",
+      "title": "バグ修正",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-15 10:10",
+      "lastActivityIso": "2026-07-15T10:10:10+09:00",
+      "sizeKb": 191.5
+    },
+    {
+      "sessionId": "demo0004-0000-0000-0000-000000000004",
+      "sessionIdShort": "demo0004",
+      "title": "SNS投稿案の作成",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-15 04:10",
+      "lastActivityIso": "2026-07-15T04:10:10+09:00",
+      "sizeKb": 228.5
+    },
+    {
+      "sessionId": "demo0005-0000-0000-0000-000000000005",
+      "sessionIdShort": "demo0005",
+      "title": "リサーチまとめ",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-14 22:10",
+      "lastActivityIso": "2026-07-14T22:10:10+09:00",
+      "sizeKb": 265.5
+    },
+    {
+      "sessionId": "demo0006-0000-0000-0000-000000000006",
+      "sessionIdShort": "demo0006",
+      "title": "価格プラン検討",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-14 16:10",
+      "lastActivityIso": "2026-07-14T16:10:10+09:00",
+      "sizeKb": 302.5
+    },
+    {
+      "sessionId": "demo0007-0000-0000-0000-000000000007",
+      "sessionIdShort": "demo0007",
+      "title": "サポート返信テンプレ",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-14 10:10",
+      "lastActivityIso": "2026-07-14T10:10:10+09:00",
+      "sizeKb": 339.5
+    },
+    {
+      "sessionId": "demo0008-0000-0000-0000-000000000008",
+      "sessionIdShort": "demo0008",
+      "title": "議事録整形",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-14 04:10",
+      "lastActivityIso": "2026-07-14T04:10:10+09:00",
+      "sizeKb": 376.5
+    },
+    {
+      "sessionId": "demo0009-0000-0000-0000-000000000009",
+      "sessionIdShort": "demo0009",
+      "title": "監査対応",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-13 22:10",
+      "lastActivityIso": "2026-07-13T22:10:10+09:00",
+      "sizeKb": 113.5
+    },
+    {
+      "sessionId": "demo0010-0000-0000-0000-000000000010",
+      "sessionIdShort": "demo0010",
+      "title": "ロードマップ作成",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-13 16:10",
+      "lastActivityIso": "2026-07-13T16:10:10+09:00",
+      "sizeKb": 150.5
+    },
+    {
+      "sessionId": "demo0011-0000-0000-0000-000000000011",
+      "sessionIdShort": "demo0011",
+      "title": "コスト集計",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-13 10:10",
+      "lastActivityIso": "2026-07-13T10:10:10+09:00",
+      "sizeKb": 187.5
+    },
+    {
+      "sessionId": "demo0012-0000-0000-0000-000000000012",
+      "sessionIdShort": "demo0012",
+      "title": "競合調査",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-13 04:10",
+      "lastActivityIso": "2026-07-13T04:10:10+09:00",
+      "sizeKb": 224.5
+    },
+    {
+      "sessionId": "demo0013-0000-0000-0000-000000000013",
+      "sessionIdShort": "demo0013",
+      "title": "リリース準備",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-12 22:10",
+      "lastActivityIso": "2026-07-12T22:10:10+09:00",
+      "sizeKb": 261.5
+    },
+    {
+      "sessionId": "demo0014-0000-0000-0000-000000000014",
+      "sessionIdShort": "demo0014",
+      "title": "問い合わせ対応",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-12 16:10",
+      "lastActivityIso": "2026-07-12T16:10:10+09:00",
+      "sizeKb": 298.5
+    },
+    {
+      "sessionId": "demo0015-0000-0000-0000-000000000015",
+      "sessionIdShort": "demo0015",
+      "title": "FAQ更新",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-12 10:10",
+      "lastActivityIso": "2026-07-12T10:10:10+09:00",
+      "sizeKb": 335.5
+    },
+    {
+      "sessionId": "demo0016-0000-0000-0000-000000000016",
+      "sessionIdShort": "demo0016",
+      "title": "学びの分類",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-12 04:10",
+      "lastActivityIso": "2026-07-12T04:10:10+09:00",
+      "sizeKb": 372.5
+    },
+    {
+      "sessionId": "demo0017-0000-0000-0000-000000000017",
+      "sessionIdShort": "demo0017",
+      "title": "ブリーフィング作成",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-11 22:10",
+      "lastActivityIso": "2026-07-11T22:10:10+09:00",
+      "sizeKb": 109.5
+    },
+    {
+      "sessionId": "demo0018-0000-0000-0000-000000000018",
+      "sessionIdShort": "demo0018",
+      "title": "商談メモ整理",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-11 16:10",
+      "lastActivityIso": "2026-07-11T16:10:10+09:00",
+      "sizeKb": 146.5
+    },
+    {
+      "sessionId": "demo0019-0000-0000-0000-000000000019",
+      "sessionIdShort": "demo0019",
+      "title": "KPIレビュー",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-11 10:10",
+      "lastActivityIso": "2026-07-11T10:10:10+09:00",
+      "sizeKb": 183.5
+    },
+    {
+      "sessionId": "demo0020-0000-0000-0000-000000000020",
+      "sessionIdShort": "demo0020",
+      "title": "機能確認",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-11 04:10",
+      "lastActivityIso": "2026-07-11T04:10:10+09:00",
+      "sizeKb": 220.5
+    },
+    {
+      "sessionId": "demo0021-0000-0000-0000-000000000021",
+      "sessionIdShort": "demo0021",
+      "title": "改善提案の整理",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-10 22:10",
+      "lastActivityIso": "2026-07-10T22:10:10+09:00",
+      "sizeKb": 257.5
+    },
+    {
+      "sessionId": "demo0022-0000-0000-0000-000000000022",
+      "sessionIdShort": "demo0022",
+      "title": "公開前チェック",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-10 16:10",
+      "lastActivityIso": "2026-07-10T16:10:10+09:00",
+      "sizeKb": 294.5
+    },
+    {
+      "sessionId": "demo0023-0000-0000-0000-000000000023",
+      "sessionIdShort": "demo0023",
+      "title": "週次会議の準備",
+      "titleConfirmed": true,
+      "lastActivity": "2026-07-10 10:10",
+      "lastActivityIso": "2026-07-10T10:10:10+09:00",
+      "sizeKb": 331.5
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社長タスク｜企業道 MISSION CONTROL</title>
+<style>
+  :root {
+    color-scheme: dark;
+    /* ポートフォリオ調テーマ（2026-07-07 社長要望で移植）。緑=正常/赤=異常などの状態色は視認性維持のため据え置き */
+    --bg0: #16140f; --bg1: #1c1913; --bg2: #211d15;
+    --glass: rgba(240,234,220,.028); --glass2: rgba(240,234,220,.045);
+    --border: rgba(240,234,220,.09); --border-strong: rgba(240,234,220,.16);
+    --text: #f0eadc; --muted: #9c937f; --dim: #726b59;
+    --cyan: #8fb0a0; --purple: #ac91cc; --green: #8fb96e; --gold: #d6ab57;
+    --yellow: #dcb257; --orange: #dc9457; --red: #e0705a; --gray: #8a8171;
+    --accent: #8fb0a0; --accent-dim: rgba(143,176,160,.14);
+    --serif: "Times New Roman",Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
+  body {
+    background: var(--bg0);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 20% -10%, rgba(143,176,160,.10), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 90% 0%, rgba(172,145,204,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0) 40%, var(--bg0));
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(240,234,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,234,220,.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    animation: gridDrift 60s linear infinite;
+    opacity: .5;
+  }
+  @keyframes gridDrift { from { background-position: 0 0, 0 0; } to { background-position: 84px 84px, 84px 84px; } }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(240,234,220,.03);
+  }
+
+  /* position:sticky にしない：nav.js のナビ（position:sticky/z-index:100）と
+     同じ top:0 に貼り付き、スクロール後に重なって隠れる不具合があったため。 */
+  header {
+    margin: 10px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .04em; font-weight: 700; }
+  header h1 small { display:block; font-size: 10px; color: var(--muted); font-weight: 400; letter-spacing: .12em; }
+  #freshness { font-size: 11px; color: var(--muted); margin-left: auto; }
+  #freshness.stale { color: var(--red); font-weight: bold; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 10px 30px; position: relative; z-index: 1; }
+  .panel { padding: 16px 18px; margin-bottom: 14px; }
+
+  @media (max-width: 640px) {
+    header { margin: 6px; padding: 10px 14px; gap: 8px; }
+    header h1 { font-size: 14px; }
+    header h1 small { font-size: 9px; }
+    #freshness { font-size: 9px; width: 100%; margin-left: 0; }
+    main { padding: 0 6px 20px; }
+    .panel { padding: 10px 12px; }
+  }
+  .panel h2 { font-size: 12px; margin: 0 0 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; display:flex; align-items:center; gap:6px; }
+  .panel h2 .count { color: var(--text); background: rgba(240,234,220,.06); border-radius: 999px; padding: 1px 8px; font-size: 10px; }
+
+  .cockpit-hero {
+    border-radius: 12px; padding: 18px; margin-bottom: 4px;
+    background: linear-gradient(135deg, rgba(214,171,87,.14), rgba(214,171,87,.03));
+    border: 1px solid rgba(214,171,87,.4);
+    box-shadow: 0 0 24px rgba(214,171,87,.12);
+  }
+  .cockpit-hero .tag { font-size: 11px; color: var(--gold); letter-spacing: .1em; margin-bottom: 6px; font-weight: 700; }
+  .cockpit-hero .title { font-size: 16px; line-height: 1.6; }
+  .cockpit-hero.empty { opacity:.6; border-color: var(--border); box-shadow:none; background:rgba(240,234,220,.02); }
+
+  .group-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 8px; display:flex; align-items:center; gap:8px; }
+  .group-label .sev-dot { width:9px; height:9px; border-radius:50%; }
+
+  .task-card { border-left: 3px solid var(--gray); background: rgba(240,234,220,.03); border-radius: 0 10px 10px 0; padding: 12px 14px; margin-bottom: 8px; }
+  .task-card[data-sev="S"] { border-left-color: var(--red); }
+  .task-card[data-sev="A"] { border-left-color: var(--orange); }
+  .task-card[data-sev="B"] { border-left-color: var(--yellow); }
+  .task-card .sev-badge { font-size: 9px; font-weight:700; padding: 1px 7px; border-radius:4px; margin-right:6px; }
+  .task-card[data-sev="S"] .sev-badge { background: rgba(224,112,90,.2); color: var(--red); }
+  .task-card[data-sev="A"] .sev-badge { background: rgba(220,148,87,.2); color: var(--orange); }
+  .task-card[data-sev="B"] .sev-badge { background: rgba(220,178,87,.2); color: var(--yellow); }
+  .task-card .title { font-size: 13px; line-height: 1.6; margin: 4px 0 6px; }
+  .task-card .meta { font-size: 11px; color: var(--dim); display:flex; gap:14px; flex-wrap:wrap; }
+  .task-card .why { font-size: 11.5px; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+
+  .dept-pending-card { border-left: 3px solid var(--gold); background: rgba(214,171,87,.06); border-radius: 0 10px 10px 0; padding: 12px 14px; margin-bottom: 8px; }
+  .dept-pending-card .dhead { display:flex; align-items:center; gap:8px; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .dept-pending-card .dhead .num { font-size: 11px; font-weight:700; color: var(--gold); background:rgba(214,171,87,.15); border-radius:999px; padding:0 8px; }
+  .dept-pending-card .task { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .empty-state { opacity:.55; font-size: 12.5px; padding: 10px 4px; }
+  .error-box { background: #2a1414; border: 1px solid var(--red); border-radius: 12px; padding: 16px; margin: 16px; font-size: 13px; }
+  footer { padding: 16px; text-align: center; color: var(--dim); font-size: 11px; position: relative; z-index:1; }
+  a.back-link { color: var(--cyan); text-decoration:none; font-size:11.5px; }
+
+  /* ===== 共通：ヘルプ一言／URLコピー ===== */
+  .page-help { font-size: 11.5px; color: var(--muted); flex-basis: 100%; order: 3; }
+  .url-copy-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(240,234,220,.05); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 6px 11px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+    transition: background .15s ease, color .15s ease;
+  }
+  .url-copy-btn:hover { background: rgba(240,234,220,.09); color: var(--text); }
+  .url-copy-btn.copied { background: rgba(143,185,110,.18); border-color: var(--green); color: var(--green); }
+</style>
+<link rel="stylesheet" href="os-theme.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+</head>
+<body>
+
+<div id="os-nav"></div>
+
+<header class="glass">
+  <div>
+    <h1>⚡ 社長タスク<small>PRESIDENT TASKS・優先度順の意思決定キュー</small></h1>
+  </div>
+  <span id="freshness">読み込み中...</span>
+  <button type="button" class="url-copy-btn" id="urlCopyBtn">🔗 この画面のURLをコピー</button>
+  <div class="page-help">ここでは社長が優先的に判断すべきタスクを優先度順に確認できます</div>
+</header>
+
+<div id="errorBox" class="error-box" style="display:none"></div>
+
+<main id="app" style="display:none">
+  <div class="panel glass">
+    <h2>🎯 今日の最初の一手</h2>
+    <div id="heroTask"></div>
+  </div>
+
+  <div class="panel glass">
+    <h2>📋 社長タスク一覧（優先度順） <span class="count" id="taskCount">0</span></h2>
+    <div id="taskGroups"></div>
+  </div>
+
+  <div class="panel glass">
+    <h2>🏢 部署別・社長確認待ち <span class="count" id="deptPendingCount">0</span></h2>
+    <div id="deptPendingList"></div>
+  </div>
+
+  <div class="panel glass">
+    <h2>📥 Discordからの指示 <span class="count" id="discordInsCount">0</span></h2>
+    <div class="note">`/order`で受けた指示のうち、承認待ち・実行待ちのもの（詳細は<a class="back-link" href="/instructions">Discord指示一覧</a>）</div>
+    <div id="discordInsList"></div>
+  </div>
+</main>
+
+<footer>
+  企業道ライブ状態.json を30秒ごとに自動更新。データ元：<code>（デモ用データ生成）</code>　<a class="back-link" href="index.html">← Mission Controlへ戻る</a>
+</footer>
+
+<script src="nav.js" data-active="president-tasks"></script>
+<script src="command-palette.js"></script>
+<script>
+const REFRESH_MS = 30000;
+
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+function esc(s) { return (s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])); }
+
+function wireUrlCopyBtn() {
+  const btn = document.getElementById("urlCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(window.location.href); } catch (e) {}
+    const orig = btn.textContent;
+    btn.textContent = "✓ コピーしました";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+  });
+}
+wireUrlCopyBtn();
+
+function parseLocalDate(s) {
+  const m = s && s.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+  if (!m) return NaN;
+  return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5]).getTime();
+}
+
+const SEV_LABEL = { S: "S・最優先", A: "A・優先", B: "B・通常" };
+const SEV_COLOR = { S: "var(--red)", A: "var(--orange)", B: "var(--yellow)" };
+
+// タイトル本文から「なぜ重要か」の手がかりを抽出する（実データの文言のみを根拠にし、創作しない）
+function inferWhy(title) {
+  const hints = [];
+  if (/承認|判断|決定/.test(title)) hints.push("社長の承認・判断が必要");
+  if (/確認/.test(title)) hints.push("事実確認が必要");
+  if (/リリース|公開|本番/.test(title)) hints.push("外部公開に関わる");
+  if (/課金|価格|Stripe|決済/.test(title)) hints.push("課金・価格に関わる");
+  if (/セキュリティ|トークン|キー|秘密/.test(title)) hints.push("セキュリティ関連");
+  return hints.length ? hints.join("／") : "";
+}
+
+function renderHero(tasks) {
+  const hero = document.getElementById("heroTask");
+  if (tasks[0]) {
+    const why = inferWhy(tasks[0].title);
+    hero.innerHTML = "";
+    hero.appendChild(el(`
+      <div class="cockpit-hero">
+        <div class="tag">[${esc(tasks[0].priority)}] 今日の最初の一手</div>
+        <div class="title">${esc(tasks[0].title)}</div>
+        <div class="meta" style="margin-top:8px; font-size:11px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap;">
+          <span>期限：${esc(tasks[0].deadline || "-")}</span>
+          <span>状態：${esc(tasks[0].status || "-")}</span>
+          ${why ? `<span>関連：${esc(why)}</span>` : ""}
+        </div>
+      </div>`));
+  } else {
+    hero.innerHTML = `<div class="cockpit-hero empty"><div class="title">現在、緊急の社長タスクはありません</div></div>`;
+  }
+}
+
+function renderTaskGroups(tasks) {
+  const wrap = document.getElementById("taskGroups");
+  wrap.innerHTML = "";
+  document.getElementById("taskCount").textContent = tasks.length;
+
+  if (!tasks.length) {
+    wrap.appendChild(el(`<div class="empty-state">現在、社長タスクの記録はありません</div>`));
+    return;
+  }
+
+  const groups = { S: [], A: [], B: [] };
+  tasks.forEach(t => { (groups[t.priority] || (groups[t.priority] = [])).push(t); });
+
+  ["S", "A", "B"].forEach(sev => {
+    const list = groups[sev];
+    if (!list || !list.length) return;
+    wrap.appendChild(el(`<div class="group-label"><span class="sev-dot" style="background:${SEV_COLOR[sev]}"></span>${SEV_LABEL[sev] || sev} <span style="color:var(--dim)">（${list.length}件）</span></div>`));
+    list.forEach(t => {
+      const why = inferWhy(t.title);
+      wrap.appendChild(el(`
+        <div class="task-card" data-sev="${esc(sev)}">
+          <div><span class="sev-badge">${esc(sev)}</span></div>
+          <div class="title">${esc(t.title)}</div>
+          <div class="meta"><span>期限：${esc(t.deadline || "-")}</span><span>状態：${esc(t.status || "-")}</span></div>
+          ${why ? `<div class="why">💡 ${esc(why)}</div>` : ""}
+        </div>`));
+    });
+  });
+
+  // 未分類の優先度（S/A/B以外）があれば漏れなく表示する
+  Object.keys(groups).filter(k => !["S","A","B"].includes(k)).forEach(sev => {
+    const list = groups[sev];
+    wrap.appendChild(el(`<div class="group-label"><span class="sev-dot" style="background:var(--gray)"></span>${esc(sev)} <span style="color:var(--dim)">（${list.length}件）</span></div>`));
+    list.forEach(t => {
+      wrap.appendChild(el(`
+        <div class="task-card">
+          <div class="title">${esc(t.title)}</div>
+          <div class="meta"><span>期限：${esc(t.deadline || "-")}</span><span>状態：${esc(t.status || "-")}</span></div>
+        </div>`));
+    });
+  });
+}
+
+function renderDeptPending(data) {
+  const wrap = document.getElementById("deptPendingList");
+  wrap.innerHTML = "";
+  const depts = (data.departments || []).filter(d => d.needsPresident > 0);
+  document.getElementById("deptPendingCount").textContent = depts.length;
+  if (!depts.length) {
+    wrap.appendChild(el(`<div class="empty-state">現在、部署からの社長確認待ちはありません</div>`));
+    return;
+  }
+  depts.sort((a,b) => (b.needsPresident||0) - (a.needsPresident||0)).forEach(d => {
+    wrap.appendChild(el(`
+      <div class="dept-pending-card">
+        <div class="dhead">${esc(d.id)} ${esc(d.name)}（${esc(d.ai||"")}）<span class="num">${d.needsPresident}件 確認待ち</span></div>
+        <div class="task">${esc(d.currentTask || "（詳細記録なし）")}</div>
+        <div class="meta" style="margin-top:6px; font-size:11px; color:var(--dim);">品質判定：${esc(d.qualityStatus||"-")}　最終更新：${esc(d.lastUpdated||"-")}</div>
+      </div>`));
+  });
+}
+
+async function renderDiscordInstructions() {
+  const wrap = document.getElementById("discordInsList");
+  wrap.innerHTML = "";
+  try {
+    const res = await fetch("/api/instructions?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const items = (data.instructions || []).filter(i => i.status === "承認待ち" || i.status === "実行待ち");
+    document.getElementById("discordInsCount").textContent = items.length;
+    if (!items.length) {
+      wrap.innerHTML = `<div class="empty-state">現在、Discordからの承認待ち・実行待ち指示はありません</div>`;
+      return;
+    }
+    items.sort((a, b) => (b.createdAt||"").localeCompare(a.createdAt||"")).forEach(it => {
+      wrap.appendChild(el(`
+        <div class="dept-card">
+          <div class="dhead">${esc(it.instructionId)}｜${esc(it.summary)}<span class="num">${esc(it.status)}</span></div>
+          <div class="task">担当：${esc(it.targetDepartment)}／重要度：${esc(it.priority)}／社長承認：${it.requiresPresidentApproval ? "必要" : "不要"}</div>
+        </div>`));
+    });
+  } catch (e) {
+    wrap.innerHTML = `<div class="empty-state">Discord指示キューの読込に失敗しました（${esc(e.message)}）</div>`;
+  }
+}
+
+function render(data) {
+  document.getElementById("errorBox").style.display = "none";
+  document.getElementById("app").style.display = "block";
+
+  const fresh = document.getElementById("freshness");
+  fresh.textContent = "最終更新：" + data.lastUpdated;
+  fresh.className = "";
+  const ageMin = (Date.now() - parseLocalDate(data.lastUpdated)) / 60000;
+  if (isFinite(ageMin) && ageMin > 120) {
+    fresh.classList.add("stale");
+    fresh.textContent += `（⚠️${Math.round(ageMin/60)}時間未更新）`;
+  }
+
+  const tasks = data.presidentTasks || [];
+  renderHero(tasks);
+  renderTaskGroups(tasks);
+  renderDeptPending(data);
+  renderDiscordInstructions();
+}
+
+async function load() {
+  try {
+    const res = await fetch("企業道ライブ状態.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    render(await res.json());
+  } catch (e) {
+    document.getElementById("app").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    box.innerHTML = `<strong>データを読み込めませんでした。</strong><br>
+      理由：${e.message}<br><br>
+      よくある原因：<br>
+      ・file:// で直接開いている（ブラウザのCORS制限でJSONを読めません）<br>
+      　→ <code>python （デモサーバー）</code> を実行してから
+      <code>http://127.0.0.1:8765/</code> を開いてください（スマホから見る場合は <code>--lan</code> を追加）<br>
+      ・企業道ライブ状態.json がまだ生成されていない<br>
+      　→ <code>python （デモ用データ生成）</code> を実行してください`;
+  }
+}
+
+load();
+setInterval(load, REFRESH_MS);
+</script>
+<script src="mascot.js"></script>
+<script src="demo-banner.js"></script>
+</body>
+</html>
